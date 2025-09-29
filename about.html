@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Goldleaf Hotel</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F4D03F;
+      --gold-dark: #B8860B;
+      --cream: #FEF9E7;
+      --text-dark: #2C3E50;
+      --text-light: #7F8C8D;
+      --white: #FFFFFF;
+      --gray-light: #F8F9FA;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    
+    .playfair { 
+      font-family: 'Playfair Display', serif; 
+      font-weight: 700;
+    }
+    
+    /* Navigation - Same as home */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.3s ease;
+      padding: 0.75rem 0;
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-dark);
+    }
+    
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 1rem 2rem;
+    }
+    
+    .mobile-menu.active {
+      display: block;
+    }
+    
+    .mobile-menu a {
+      display: block;
+      padding: 1rem;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .mobile-menu a:hover {
+      color: var(--gold-dark);
+      background: var(--cream);
+    }
+    
+    /* Button Styles */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--text-dark);
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 2px solid var(--gold);
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* Page Header */
+    .page-header {
+      height: 60vh;
+      background: linear-gradient(135deg, rgba(44, 62, 80, 0.8) 0%, rgba(52, 73, 94, 0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=90') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      /* margin-top: 1px; */
+    }
+    
+    .page-header-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    
+    .page-header-content p {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      max-width: 600px;
+      opacity: 0.9;
+    }
+    
+    /* Full Width Section Container */
+    .section-full {
+      width: 100%;
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+    
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: clamp(2rem, 5vw, 4rem);
+      color: var(--text-dark);
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+      color: var(--text-light);
+      margin-bottom: clamp(3rem, 5vw, 4rem);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    
+    /* Story Section */
+    .story-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+    
+    .story-text h3 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 2rem;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    
+    .story-text p {
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+    
+    .story-image {
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+    
+    .story-image img {
+      width: 100%;
+      height: clamp(300px, 40vw, 500px);
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    
+    .story-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Values Section */
+    .values-section {
+      background: var(--cream);
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: clamp(2rem, 3vw, 3rem);
+      margin-top: 3rem;
+    }
+    
+    .value-card {
+      background: white;
+      border-radius: 25px;
+      padding: clamp(2.5rem, 4vw, 3rem);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.4s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    
+    .value-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+    
+    .value-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 2rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    }
+    
+    .value-card:hover .value-icon {
+      transform: scale(1.05) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+    }
+    
+    .value-icon svg {
+      width: 35px;
+      height: 35px;
+      color: var(--text-dark);
+    }
+    
+    .value-card h4 {
+      font-size: clamp(1.3rem, 2vw, 1.5rem);
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .value-card p {
+      color: var(--text-light);
+      line-height: 1.7;
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    }
+    
+/* FAQ Section */
+.faq-section {
+  background: var(--gray-light);
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: white;
+  border-radius: 15px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.faq-item:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.faq-question {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.faq-question:hover {
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.faq-question h4 {
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  color: var(--text-dark);
+  font-weight: 600;
+  margin: 0;
+  padding-right: 1rem;
+  line-height: 1.4;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.faq-icon svg {
+  color: var(--text-dark);
+  transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-item.active .faq-icon {
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  padding: 0 clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem);
+}
+
+.faq-answer p {
+  color: var(--text-light);
+  line-height: 1.7;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  margin: 0;
+  padding-top: 0.5rem;
+}
+
+/* Mobile Responsive for FAQ */
+@media (max-width: 768px) {
+  .faq-question {
+    padding: 1.5rem 1rem;
+  }
+  
+  .faq-question h4 {
+    font-size: 1.1rem;
+  }
+  
+  .faq-icon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .faq-item.active .faq-answer {
+    padding: 0 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-question {
+    padding: 1.25rem 0.75rem;
+  }
+  
+  .faq-item.active .faq-answer {
+    padding: 0 0.75rem 1.25rem;
+  }
+}
+
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+    }
+    
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cta-section p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 3rem;
+      opacity: 0.9;
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.5s ease;
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.faq-item.active .faq-answer {
+  padding: 0 clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2rem);
+}
+
+
+    /* Footer - Same as home */
+    .footer {
+      background: var(--text-dark);
+      color: white;
+      width: 100%;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: clamp(2rem, 4vw, 4rem);
+      padding: clamp(4rem, 6vw, 6rem) 2rem clamp(2rem, 3vw, 3rem);
+    }
+    
+    .footer-section h4 {
+      color: var(--gold);
+      margin-bottom: 2rem;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1.5vw, 1.2rem);
+    }
+    
+    .footer-section p,
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: color 0.3s ease;
+      font-weight: 400;
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
+    }
+    
+    .footer-section a:hover {
+      color: var(--gold);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: clamp(0.8rem, 1vw, 0.9rem);
+      font-weight: 300;
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .story-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .story-image {
+        order: -1;
+      }
+      
+      .values-grid,
+      .team-grid,
+      .awards-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-container,
+      .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .page-header {
+        height: 50vh;
+      }
+      
+      .nav-container,
+      .section-container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+
+    /* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  backdrop-filter: blur(10px);
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal-content {
+  background: white;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+  transform: scale(1);
+}
+
+.modal h3 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  color: var(--text-dark);
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  margin-top: 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Enhanced Navigation - Same as Home -->
+<nav class="nav">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="assets/img/logo.png" alt="Goldleaf Hotel">
+      <!-- <span class="logo-text playfair">Goldleaf</span> -->
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="color: var(--gold-dark);">About</a>
+      <a href="room.html">Rooms</a>
+      <a href="banquet.html">Events</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-primary" onclick="openModal()">Book Stay</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="room.html">Rooms</a>
+    <a href="banquet.html">Events</a>
+    <a href="contact.html">Contact</a>
+    <button class="btn-primary" onclick="openModal(); toggleMobileMenu()" style="margin-top: 1rem; width: 100%;">Book Stay</button>
+  </div>
+</nav>
+
+<!-- Enhanced Booking Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <h3 class="playfair">Select Your Experience</h3>
+    <div class="modal-buttons">
+      <a href="book_room.html" class="btn-primary">Reserve Accommodation</a>
+      <a href="book_banquet.html" class="btn-secondary">Plan Private Event</a>
+    </div>
+    <button class="close-modal" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="page-header-content" data-aos="fade-up" data-aos-duration="1000">
+      <h1 class="playfair">Our Story</h1>
+      <p>A legacy of exceptional hospitality spanning over two decades</p>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section class="section-full">
+    <div class="section-container">
+      <div class="story-content" data-aos="fade-up">
+        <div class="story-text">
+          <h3 class="playfair">A Journey of Excellence</h3>
+          <p>Founded in 1998 by visionary hotelier Margaret Goldleaf, our boutique hotel began as a dream to create a sanctuary where luxury meets authenticity. What started as a small family-owned property has evolved into one of the city's most prestigious establishments.</p>
+          <p>Our founder's philosophy was simple yet profound: every guest should feel like they're staying in the home of a dear friend who happens to have impeccable taste. This warm, personal approach to luxury hospitality continues to define our character today.</p>
+          <p>Over the years, we've carefully curated every detail of the guest experience, from the handpicked artwork adorning our walls to the locally-sourced ingredients in our award-winning restaurant.</p>
+        </div>
+        <div class="story-image">
+          <img src="https://res.cloudinary.com/hello-tickets/image/upload/c_limit,f_auto,q_auto,w_768/v1652840852/post_images/madrid-121/palacio-real/DdYlRmxW4AE3sPx_Cropped.jpg" alt="Hotel History" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Values Section with 6 Core Values -->
+<section class="section-full values-section">
+  <div class="section-container">
+    <h2 class="section-title playfair" data-aos="fade-up">Our Core Values</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Six principles that guide everything we do</p>
+    
+    <div class="values-grid">
+      <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+        </div>
+        <h4>Heartfelt Hospitality</h4>
+        <p>We believe genuine care and attention to detail create unforgettable experiences that go beyond mere accommodation.</p>
+      </div>
+
+      <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h4>Uncompromising Quality</h4>
+        <p>From thread count to service standards, we maintain the highest levels of quality in every aspect of our operation.</p>
+      </div>
+
+      <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9-9a9 9 0 00-9 9m9-9v18"></path>
+          </svg>
+        </div>
+        <h4>Cultural Heritage</h4>
+        <p>We celebrate and preserve local culture while embracing global influences, creating a unique sense of place.</p>
+      </div>
+
+      <div class="value-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17v4a2 2 0 002 2h4"></path>
+          </svg>
+        </div>
+        <h4>Sustainable Luxury</h4>
+        <p>We're committed to environmental responsibility without compromising the luxury experience our guests expect.</p>
+      </div>
+
+      <div class="value-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+        </div>
+        <h4>Community Connection</h4>
+        <p>We foster meaningful relationships with our local community and support initiatives that enrich our neighborhood.</p>
+      </div>
+
+      <div class="value-card" data-aos="fade-up" data-aos-delay="600">
+        <div class="value-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <h4>Innovation Excellence</h4>
+        <p>We continuously evolve and embrace new technologies while preserving the timeless elegance that defines luxury hospitality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Replace Experience section with FAQ Section -->
+<section class="section-full faq-section">
+  <div class="section-container">
+    <h2 class="section-title playfair" data-aos="fade-up">Frequently Asked Questions</h2>
+    <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Everything you need to know for your perfect stay</p>
+    
+    <div class="faq-container">
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>What are your check-in and check-out times?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Check-in is at 3:00 PM and check-out is at 12:00 PM. Early check-in and late check-out can be arranged based on availability, often at no additional charge for our returning guests.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Do you offer airport transportation?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we provide luxury vehicle transfers to and from the airport. Our premium service includes Mercedes-Benz sedans and can be arranged when making your reservation or through our concierge team.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Is parking available at the hotel?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>We offer secure underground valet parking for all guests. Our professional valet team is available 24/7, and parking is complimentary for stays of two nights or longer.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>What dining options are available?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Our award-winning restaurant serves breakfast, lunch, and dinner with a focus on locally-sourced ingredients. We also offer 24-hour room service, a rooftop bar, and can arrange private dining experiences.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Do you have spa and wellness facilities?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, our luxury spa offers a full range of therapeutic treatments, massage therapies, and wellness programs. We also feature a state-of-the-art fitness center and infinity rooftop pool.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Can you help arrange local experiences and tours?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Absolutely! Our concierge team specializes in creating personalized experiences, from private city tours and cultural excursions to exclusive access to galleries, theaters, and local events.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="700">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>What is your cancellation policy?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>We offer flexible cancellation up to 48 hours before your arrival date. For longer stays or special packages, different terms may apply. Our reservations team can provide specific details for your booking.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="800">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Are pets allowed at the hotel?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes, we welcome well-behaved pets in designated pet-friendly suites. We provide luxury pet amenities including beds, bowls, and treats. A small additional fee applies, and advance notice is required.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="900">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h4>Do you offer business and meeting facilities?</h4>
+          <div class="faq-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="faq-answer">
+          <p>Our executive business center offers private meeting rooms, high-speed internet, printing services, and video conferencing facilities. We can also arrange catering and technical support for your business needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- CTA Section -->
+  <section class="section-full cta-section" data-aos="fade-up">
+    <div class="section-container">
+      <h2 class="playfair">Experience Our Legacy</h2>
+      <p>Join the distinguished guests who have made Goldleaf Hotel their preferred choice for luxury accommodation</p>
+      <a href="book_room.html" class="btn-primary" style="background: white; color: var(--gold-dark); padding: 1rem 3rem; font-size: 1.1rem;">Reserve Your Stay</a>
+    </div>
+  </section>
+
+  <!-- Footer - Same as home -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Information</h4>
+        <p>123 Goldleaf Lane<br>Luxury District, Metropolitan City</p>
+        <a href="tel:+1234567890">+1 (234) 567-890</a>
+        <a href="mailto:reservations@goldleafhotel.com">reservations@goldleafhotel.com</a>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="room.html">Accommodations</a>
+        <a href="banquet.html">Events & Celebrations</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-section">
+        <h4>Premium Services</h4>
+        <a href="#">24/7 Room Service</a>
+        <a href="#">Personal Concierge</a>
+        <a href="#">Spa & Wellness</a>
+        <a href="#">Executive Services</a>
+        <a href="#">Event Planning</a>
+      </div>
+      <div class="footer-section">
+        <h4>Stay Connected</h4>
+        <p>Follow us for exclusive offers, events, and luxury travel inspiration</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5a3.75 3.75 0 01-3.75 3.75h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm8.466 1.304a1.085 1.085 0 110 2.17 1.085 1.085 0 010-2.17zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35C.592 0 0 .593 0 1.324v21.352C0 23.407.592 24 1.325 24h11.499v-9.294H9.691v-3.622h3.133V8.412c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.324C24 .593 23.407 0 22.675 0z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Goldleaf Hotel. Luxury redefined through exceptional hospitality.</p>
+    </div>
+  </footer>
+
+  <script>
+  // Initialize AOS
+  AOS.init({
+    duration: 1000,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 100
+  });
+
+  // Mobile Menu Toggle
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+  }
+
+  // FAQ Toggle Function - Fixed for smooth expansion
+  function toggleFAQ(element) {
+    const faqItem = element.parentNode;
+    const faqAnswer = faqItem.querySelector('.faq-answer');
+    const isActive = faqItem.classList.contains('active');
+    
+    // Close all FAQ items
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.classList.remove('active');
+      const answer = item.querySelector('.faq-answer');
+      answer.style.maxHeight = '0';
+    });
+    
+    // Open clicked item if it wasn't already active
+    if (!isActive) {
+      faqItem.classList.add('active');
+      faqAnswer.style.maxHeight = faqAnswer.scrollHeight + 'px';
+    }
+  }
+
+  // Modal functionality
+  function openModal() {
+    document.getElementById('bookingModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('bookingModal').classList.remove('show');
+    document.body.style.overflow = 'auto';
+  }
+
+  // Close modal on outside click
+  document.getElementById('bookingModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+
+  // Enhanced navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const nav = document.querySelector('.nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(255, 255, 255, 0.98)';
+      nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+    } else {
+      nav.style.background = 'rgba(255, 255, 255, 0.95)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(e) {
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    
+    if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      mobileMenu.classList.remove('active');
+    }
+  });
+
+  // Keyboard navigation for modal
+  document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('bookingModal');
+    if (modal?.classList.contains('show') && e.key === 'Escape') {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
