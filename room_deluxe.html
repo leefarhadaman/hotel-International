@@ -1,53 +1,1705 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- common head -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goldleaf Hotel - Deluxe Room</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
+  <title>Grand Deluxe Suite - Goldleaf Hotel</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
   <style>
-    body { font-family: 'Montserrat', sans-serif; }
-    h1,h2,h3,h4,h5,h6 { font-family: 'Playfair Display', serif; }
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F4D03F;
+      --gold-dark: #B8860B;
+      --cream: #FEF9E7;
+      --text-dark: #2C3E50;
+      --text-light: #7F8C8D;
+      --white: #FFFFFF;
+      --gray-light: #F8F9FA;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      overflow-x: hidden;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    
+    .playfair { 
+      font-family: 'Playfair Display', serif; 
+      font-weight: 700;
+    }
+
+    /* Container width control */
+    .container {
+      width: 100%;
+      max-width: 100vw;
+      margin: 0 auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      box-sizing: border-box;
+    }
+    
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.3s ease;
+      padding: 0.75rem 0;
+      width: 100%;
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+    }
+    
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+      white-space: nowrap;
+    }
+    
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: var(--text-dark);
+      flex-shrink: 0;
+    }
+    
+    .mobile-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 1rem;
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .mobile-menu.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      max-height: 500px;
+    }
+    
+    .mobile-menu a {
+      display: block;
+      padding: 1rem 0;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .mobile-menu a:hover {
+      color: var(--gold-dark);
+      background: var(--cream);
+      padding-left: 1rem;
+    }
+    
+    /* Button Styles */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--text-dark);
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      white-space: nowrap;
+      text-align: center;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 2px solid var(--gold);
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* Breadcrumb */
+    .breadcrumb {
+      background: var(--cream);
+      padding: 1rem 0;
+      margin-top: 80px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      width: 100%;
+    }
+    
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      flex-wrap: wrap;
+    }
+    
+    .breadcrumb-nav a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    .breadcrumb-nav a:hover {
+      color: var(--text-dark);
+    }
+    
+    .breadcrumb-nav span {
+      color: var(--text-light);
+    }
+    
+    /* Section Styles */
+    .section {
+      width: 100%;
+      padding: clamp(3rem, 6vw, 6rem) 0;
+      overflow-x: hidden;
+    }
+    
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+      color: var(--text-dark);
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+    
+    /* Room Hero Section */
+    .room-hero {
+      background: white;
+    }
+    
+    .room-hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .room-details h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      font-family: 'Playfair Display', serif;
+      line-height: 1.1;
+    }
+    
+    .room-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    
+    .room-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .price-amount {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--gold-dark);
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .price-currency {
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-weight: 500;
+      color: var(--gold-dark);
+    }
+    
+    .price-period {
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+    
+    .room-description {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    
+    .room-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .room-hero-image {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: clamp(250px, 30vw, 400px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      width: 100%;
+    }
+    
+    .room-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .room-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--text-dark);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    /* Features Section */
+    .features-section {
+      background: var(--gray-light);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2rem);
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      border: 1px solid #f0f0f0;
+      text-align: center;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gold);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .feature-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--text-dark);
+    }
+    
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .feature-card p {
+      color: var(--text-light);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    /* Gallery Section */
+    .gallery-section {
+      background: white;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 200px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Amenities Section */
+    .amenities-section {
+      background: var(--cream);
+    }
+    
+    .amenities-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .amenities-list h3 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 2rem;
+      color: var(--text-dark);
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .amenity-category {
+      margin-bottom: 2rem;
+    }
+    
+    .amenity-category h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+    
+    .amenity-items {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .amenity-items li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    
+    .amenity-items li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    .amenities-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      width: 100%;
+    }
+    
+    .amenity-image {
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .amenity-image:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .amenity-image.large {
+      grid-column: span 2;
+      height: 180px;
+    }
+    
+    .amenity-image.small {
+      height: 140px;
+    }
+    
+    .amenity-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .amenity-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Booking Section */
+    .booking-section {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: white;
+      text-align: center;
+    }
+    
+    .booking-section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .booking-section p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .booking-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .btn-book-now {
+      background: white;
+      color: var(--gold-dark);
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+    }
+    
+    .btn-book-now:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s ease-in-out;
+    }
+    
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 1;
+    }
+    
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.15s ease-in-out;
+    }
+    
+    .lightbox.active .lightbox-content {
+      transform: scale(1);
+    }
+    
+    .lightbox-image-container {
+      position: relative;
+      overflow: hidden;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      max-height: 60vh;
+    }
+    
+    .lightbox-image {
+      width: 100%;
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.1s ease-in-out;
+    }
+    
+    .lightbox-image.loaded {
+      opacity: 1;
+    }
+    
+    .lightbox-loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    
+    .lightbox-info {
+      padding: 1.5rem;
+      background: white;
+      text-align: center;
+    }
+    
+    .lightbox-info h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .lightbox-info p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+    
+    .lightbox-close:hover {
+      background: rgba(0, 0, 0, 1);
+      transform: scale(1.1);
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.2s ease;
+      z-index: 10;
+      user-select: none;
+    }
+    
+    .lightbox-nav:hover {
+      background: rgba(0, 0, 0, 1);
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .lightbox-prev {
+      left: 1rem;
+    }
+    
+    .lightbox-next {
+      right: 1rem;
+    }
+    
+    .lightbox-counter {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      z-index: 10;
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--text-dark);
+      color: white;
+      width: 100%;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: clamp(2rem, 4vw, 3rem);
+      padding: clamp(3rem, 5vw, 4rem) 1rem 2rem;
+    }
+    
+    .footer-section h4 {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .footer-section p,
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-bottom: 0.75rem;
+      display: block;
+      transition: color 0.3s ease;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+    
+    .footer-section a:hover {
+      color: var(--gold);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: clamp(2rem, 4vw, 3rem);
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    
+    .modal.show .modal-content {
+      transform: scale(1);
+    }
+    
+    .modal h3 {
+      margin-bottom: 2rem;
+      font-size: clamp(1.3rem, 2vw, 1.5rem);
+      color: var(--text-dark);
+    }
+    
+    .modal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      margin-top: 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none !important;
+      }
+      
+      .mobile-menu-btn {
+        display: block !important;
+      }
+      
+      .breadcrumb {
+        margin-top: 70px;
+      }
+      
+      .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+      
+      .room-hero-content,
+      .amenities-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .room-hero-image {
+        order: -1;
+        height: 250px;
+        margin-bottom: 1rem;
+      }
+      
+      .room-actions {
+        justify-content: center;
+        width: 100%;
+      }
+      
+      .room-actions .btn-primary,
+      .room-actions .btn-secondary {
+        flex: 1;
+        max-width: 150px;
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .amenities-images {
+        grid-template-columns: 1fr;
+      }
+      
+      .amenity-image.large,
+      .amenity-image.small {
+        grid-column: span 1;
+        height: 160px;
+      }
+      
+      .booking-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      
+      .booking-actions .btn-book-now,
+      .booking-actions .btn-secondary {
+        width: 100%;
+        max-width: 250px;
+      }
+      
+      .lightbox-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+      }
+      
+      .lightbox-prev {
+        left: 0.5rem;
+      }
+      
+      .lightbox-next {
+        right: 0.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+      
+      .mobile-menu {
+        padding: 0.75rem;
+      }
+      
+      .room-hero-image {
+        height: 200px;
+        border-radius: 8px;
+      }
+      
+      .room-badge {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+      }
+      
+      .feature-card {
+        padding: 1.5rem;
+      }
+      
+      .gallery-item {
+        height: 180px;
+      }
+      
+      .lightbox-content {
+        margin: 0.5rem;
+        max-width: calc(100vw - 1rem);
+      }
+      
+      .lightbox-nav {
+        display: none;
+      }
+      
+      .lightbox-image-container {
+        min-height: 200px;
+        max-height: 50vh;
+      }
+      
+      .lightbox-info {
+        padding: 1rem;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      .logo img {
+        width: 35px;
+        height: 35px;
+      }
+      
+      .nav-container {
+        padding: 0 0.5rem;
+      }
+      
+      .container {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+      }
+      
+      .room-hero-image {
+        height: 180px;
+      }
+      
+      .feature-card {
+        padding: 1rem;
+      }
+      
+      .amenity-image.large,
+      .amenity-image.small {
+        height: 140px;
+      }
+    }
   </style>
 </head>
-<body class="bg-[#F8F8F5]">
 
+<body>
   <!-- Navigation -->
-  <nav class="bg-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
-      <a href="index.html">
-        <img src="assets/img/logo.jpg" alt="Hotel Logo" class="h-12" />
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo.png" alt="Goldleaf Hotel">
       </a>
-      <ul class="flex gap-8 text-gray-900 font-medium">
-        <li><a href="index.html" class="hover:text-[#F4C055] transition">Home</a></li>
-        <li><a href="about.html" class="hover:text-[#F4C055] transition">About</a></li>
-        <li><a href="room.html" class="hover:text-[#F4C055] transition">Room</a></li>
-        <li><a href="banquet.html" class="hover:text-[#F4C055] transition">Banquet</a></li>
-        <li><a href="contact.html" class="hover:text-[#F4C055] transition">Contact</a></li>
-      </ul>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="room.html" style="color: var(--gold-dark);">Rooms</a>
+        <a href="banquet.html">Banquet</a>
+        <a href="contact.html">Contact</a>
+        <button class="btn-primary" onclick="openModal()">Book Stay</button>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="room.html">Rooms</a>
+      <a href="banquet.html">Banquet</a>
+      <a href="contact.html">Contact</a>
+      <button class="btn-primary" onclick="openModal()" style="margin-top: 1rem; width: 100%;">Book Stay</button>
     </div>
   </nav>
 
-  <!-- Room Detail -->
-  <section class="py-16 max-w-5xl mx-auto flex flex-col md:flex-row gap-12 px-4">
-    <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&q=80" alt="Deluxe Room" class="rounded-xl w-full md:w-1/2 h-80 object-cover" />
-    <div class="md:w-1/2">
-      <h2 class="text-4xl font-bold mb-4">Deluxe Room</h2>
-      <ul class="mb-8 space-y-2 text-gray-700">
-        <li>King bed with luxury linens</li>
-        <li>Ensuite marble bathroom</li>
-        <li>High-speed Wi-Fi, Smart TV</li>
-        <li>City view balcony</li>
-      </ul>
-      <div class="flex gap-4 mb-6">
-        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=150&q=80" class="rounded-md w-24 h-20 object-cover" alt="Deluxe Room Gallery 1" />
-        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=150&q=80" class="rounded-md w-24 h-20 object-cover" alt="Deluxe Room Gallery 2" />
-      </div>
-      <a href="book_room.html" class="inline-block bg-[#F4C055] text-black px-6 py-3 rounded-xl font-bold hover:bg-[#FFD56B] transition">Book Room</a>
+  <!-- Breadcrumb -->
+  <section class="breadcrumb">
+    <div class="container">
+      <nav class="breadcrumb-nav" data-aos="fade-right">
+        <a href="index.html">Home</a>
+        <span>•</span>
+        <a href="room.html">Rooms</a>
+        <span>•</span>
+        <span>Grand Deluxe Suite</span>
+      </nav>
     </div>
   </section>
 
+  <!-- Room Hero Section -->
+  <section class="section room-hero">
+    <div class="container">
+      <div class="room-hero-content">
+        <div class="room-details" data-aos="fade-right">
+          <h1>Grand Deluxe Suite</h1>
+          <p class="room-subtitle">Spacious elegance with premium amenities</p>
+          
+          <div class="room-price">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">24,999</span>
+            <span class="price-period">per night</span>
+          </div>
+          
+          <div class="room-description">
+            Experience the epitome of luxury in our Grand Deluxe Suite. Featuring marble bathrooms, premium Egyptian cotton linens, and commanding city views, this suite offers 45 square meters of sophisticated comfort perfect for discerning travelers seeking an extraordinary experience.
+          </div>
+          
+          <div class="room-actions">
+            <a href="book_room.html" class="btn-primary">Book Now</a>
+            <a href="contact.html" class="btn-secondary">Contact Us</a>
+          </div>
+        </div>
+        
+        <div class="room-hero-image" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=90" alt="Grand Deluxe Suite">
+          <div class="room-badge">Popular Choice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room Features Section -->
+  <section class="section features-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Suite Features</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+            </svg>
+          </div>
+          <h3>Spacious Layout</h3>
+          <p>45 square meters of elegantly designed living space with separate seating area and work desk</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3>City Views</h3>
+          <p>Floor-to-ceiling windows offering breathtaking panoramic views of the metropolitan skyline</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+          </div>
+          <h3>Marble Bathroom</h3>
+          <p>Luxurious marble bathroom with rainfall shower, deep soaking tub, and premium toiletries</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+            </svg>
+          </div>
+          <h3>High-Speed WiFi</h3>
+          <p>Complimentary ultra-fast internet connectivity throughout the suite for work and entertainment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room Gallery Section -->
+  <section class="section gallery-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Suite Gallery</h2>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox(0)">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=500&q=90" alt="Suite Living Area" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox(1)">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=500&q=90" alt="King Bedroom" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="300" onclick="openLightbox(2)">
+          <img src="https://images.unsplash.com/photo-1571508601891-ca5e7a713859?auto=format&fit=crop&w=500&q=90" alt="Marble Bathroom" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="400" onclick="openLightbox(3)">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=500&q=90" alt="City View" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="500" onclick="openLightbox(4)">
+          <img src="https://images.unsplash.com/photo-1584132905271-512c958f6939?auto=format&fit=crop&w=500&q=90" alt="Work Area" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="600" onclick="openLightbox(5)">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=90" alt="Premium Amenities" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Section -->
+  <section class="section amenities-section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Suite Amenities</h2>
+      
+      <div class="amenities-content">
+        <div class="amenities-list" data-aos="fade-right">
+          <h3>Included Amenities</h3>
+          
+          <div class="amenity-category">
+            <h4>Bedroom & Living</h4>
+            <ul class="amenity-items">
+              <li>King-size bed with premium linens</li>
+              <li>Separate seating area with sofa</li>
+              <li>Work desk with ergonomic chair</li>
+              <li>Walk-in closet with safe</li>
+              <li>Blackout curtains and day curtains</li>
+              <li>Climate control system</li>
+            </ul>
+          </div>
+
+          <div class="amenity-category">
+            <h4>Technology</h4>
+            <ul class="amenity-items">
+              <li>55-inch Smart TV with streaming</li>
+              <li>High-speed WiFi internet</li>
+              <li>USB charging ports</li>
+              <li>Bluetooth speaker system</li>
+              <li>International power outlets</li>
+            </ul>
+          </div>
+
+          <div class="amenity-category">
+            <h4>Bathroom</h4>
+            <ul class="amenity-items">
+              <li>Marble bathroom with rainfall shower</li>
+              <li>Deep soaking bathtub</li>
+              <li>Premium toiletries and bathrobes</li>
+              <li>Hair dryer and magnifying mirror</li>
+              <li>Heated bathroom floors</li>
+            </ul>
+          </div>
+
+          <div class="amenity-category">
+            <h4>Services</h4>
+            <ul class="amenity-items">
+              <li>24-hour room service</li>
+              <li>Daily housekeeping</li>
+              <li>Turn-down service</li>
+              <li>Concierge assistance</li>
+              <li>In-room dining setup</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="amenities-images" data-aos="fade-left">
+          <div class="amenity-image large" onclick="openLightbox(6)">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=90" alt="Luxury Bedroom" loading="lazy">
+          </div>
+          
+          <div class="amenity-image small" onclick="openLightbox(7)">
+            <img src="https://images.unsplash.com/photo-1564540574859-0dfb63985953?auto=format&fit=crop&w=400&q=90" alt="Smart TV Entertainment" loading="lazy">
+          </div>
+          
+          <div class="amenity-image small" onclick="openLightbox(8)">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=90" alt="Premium Bathroom" loading="lazy">
+          </div>
+          
+          <div class="amenity-image large" onclick="openLightbox(9)">
+            <img src="https://images.unsplash.com/photo-1587985064135-0366536eab42?auto=format&fit=crop&w=600&q=90" alt="Room Service" loading="lazy">
+          </div>
+          
+          <div class="amenity-image small" onclick="openLightbox(10)">
+            <img src="https://images.unsplash.com/photo-1551218372-a8789b81b253?auto=format&fit=crop&w=400&q=90" alt="Work Space" loading="lazy">
+          </div>
+          
+          <div class="amenity-image small" onclick="openLightbox(11)">
+            <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=400&q=90" alt="Minibar" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="section booking-section" data-aos="fade-up">
+    <div class="container">
+      <h2>Ready to Experience Luxury?</h2>
+      <p>Book your Grand Deluxe Suite today and indulge in the finest accommodations our hotel has to offer. Enjoy personalized service, premium amenities, and unforgettable views.</p>
+      
+      <div class="booking-actions">
+        <a href="book_room.html" class="btn-book-now">Reserve Your Suite</a>
+        <a href="contact.html" class="btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Contact Information</h4>
+        <p>123 Goldleaf Lane<br>Luxury District, Metropolitan City</p>
+        <a href="tel:+1234567890">+1 (234) 567-890</a>
+        <a href="mailto:reservations@goldleafhotel.com">reservations@goldleafhotel.com</a>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="room.html">Accommodations</a>
+        <a href="banquet.html">Events & Celebrations</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-section">
+        <h4>Premium Services</h4>
+        <a href="#">24/7 Room Service</a>
+        <a href="#">Personal Concierge</a>
+        <a href="#">Spa & Wellness</a>
+        <a href="#">Executive Services</a>
+        <a href="#">Event Planning</a>
+      </div>
+      <div class="footer-section">
+        <h4>Stay Connected</h4>
+        <p>Follow us for exclusive offers, events, and luxury travel inspiration</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zm0 2h8.5A3.75 3.75 0 0120 7.75v8.5a3.75 3.75 0 01-3.75 3.75h-8.5A3.75 3.75 0 014 16.25v-8.5A3.75 3.75 0 017.75 4zm8.466 1.304a1.085 1.085 0 110 2.17 1.085 1.085 0 010-2.17zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35C.592 0 0 .593 0 1.324v21.352C0 23.407.592 24 1.325 24h11.499v-9.294H9.691v-3.622h3.133V8.412c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.31h3.587l-.467 3.622h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.324C24 .593 23.407 0 22.675 0z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Goldleaf Hotel. Luxury redefined through exceptional hospitality.</p>
+    </div>
+  </footer>
+  
+<!-- Enhanced Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <h3 class="playfair">Select Your Experience</h3>
+      <div class="modal-buttons">
+        <a href="book_room.html" class="btn-primary">Reserve Accommodation</a>
+        <a href="book_banquet.html" class="btn-secondary">Plan Private Event</a>
+      </div>
+      <button class="close-modal" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <button class="lightbox-nav lightbox-prev" onclick="prevImage()">‹</button>
+      <button class="lightbox-nav lightbox-next" onclick="nextImage()">›</button>
+      
+      <div class="lightbox-image-container">
+        <div class="lightbox-loader" id="lightbox-loader"></div>
+        <img id="lightbox-image" class="lightbox-image" src="" alt="">
+      </div>
+      
+      <div class="lightbox-counter" id="lightbox-counter">1 / 12</div>
+      
+      <div class="lightbox-info">
+        <h4 id="lightbox-title">Image Title</h4>
+        <p id="lightbox-description">Image description</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 100
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+    }
+
+     // Modal functionality
+    function openModal() {
+      document.getElementById('bookingModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on outside click
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Enhanced navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      
+      if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        mobileMenu.classList.remove('active');
+      }
+    });
+
+    // Gallery Images Data
+    const galleryImages = [
+      {
+        src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85',
+        title: 'Living Area',
+        description: 'Elegant seating area with premium furnishings and city views'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=85',
+        title: 'King Bedroom',
+        description: 'Luxurious king-size bed with premium Egyptian cotton linens'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1571508601891-ca5e7a713859?auto=format&fit=crop&w=1000&q=85',
+        title: 'Marble Bathroom',
+        description: 'Spa-like bathroom with rainfall shower and deep soaking tub'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=85',
+        title: 'City Views',
+        description: 'Floor-to-ceiling windows with panoramic metropolitan skyline views'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1584132905271-512c958f6939?auto=format&fit=crop&w=1000&q=85',
+        title: 'Work Desk',
+        description: 'Dedicated workspace with ergonomic seating and high-speed internet'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85',
+        title: 'Premium Amenities',
+        description: 'Curated minibar and premium coffee station'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85',
+        title: 'Luxury Bedroom',
+        description: 'King-size bed with premium Egyptian cotton linens and city views'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1564540574859-0dfb63985953?auto=format&fit=crop&w=1000&q=85',
+        title: 'Smart Entertainment',
+        description: '55-inch Smart TV with streaming services and Bluetooth connectivity'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85',
+        title: 'Premium Bathroom',
+        description: 'Marble bathroom with heated floors and premium toiletries'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1587985064135-0366536eab42?auto=format&fit=crop&w=1000&q=85',
+        title: '24/7 Room Service',
+        description: 'Gourmet dining delivered to your suite at any time'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1551218372-a8789b81b253?auto=format&fit=crop&w=1000&q=85',
+        title: 'Executive Workspace',
+        description: 'Dedicated work area perfect for business travelers'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=85',
+        title: 'Premium Minibar',
+        description: 'Curated selection of premium beverages and gourmet snacks'
+      }
+    ];
+
+    let currentImageIndex = 0;
+    let isLoading = false;
+    let preloadedImages = new Map();
+
+    // Preload images for faster switching
+    function preloadImage(src) {
+      if (preloadedImages.has(src)) {
+        return Promise.resolve(preloadedImages.get(src));
+      }
+
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          preloadedImages.set(src, img);
+          resolve(img);
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    // Preload next and previous images
+    function preloadAdjacentImages(currentIndex) {
+      const nextIndex = (currentIndex + 1) % galleryImages.length;
+      const prevIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      
+      preloadImage(galleryImages[nextIndex].src);
+      preloadImage(galleryImages[prevIndex].src);
+    }
+
+    // Lightbox Functions
+    function openLightbox(index) {
+      currentImageIndex = index;
+      const lightbox = document.getElementById('lightbox');
+      
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      updateLightboxImage();
+      preloadAdjacentImages(currentImageIndex);
+      updateCounter();
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function nextImage() {
+      if (isLoading) return;
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateLightboxImage();
+      preloadAdjacentImages(currentImageIndex);
+      updateCounter();
+    }
+
+    function prevImage() {
+      if (isLoading) return;
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateLightboxImage();
+      preloadAdjacentImages(currentImageIndex);
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const counter = document.getElementById('lightbox-counter');
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+
+    async function updateLightboxImage() {
+      if (isLoading) return;
+      
+      isLoading = true;
+      const image = document.getElementById('lightbox-image');
+      const title = document.getElementById('lightbox-title');
+      const description = document.getElementById('lightbox-description');
+      const loader = document.getElementById('lightbox-loader');
+      
+      const imageData = galleryImages[currentImageIndex];
+      
+      // Show loader
+      loader.style.display = 'block';
+      image.classList.remove('loaded');
+      
+      try {
+        // Load image
+        await preloadImage(imageData.src);
+        
+        // Update image source
+        image.src = imageData.src;
+        image.alt = imageData.title;
+        
+        // Update info
+        title.textContent = imageData.title;
+        description.textContent = imageData.description;
+        
+        // Hide loader and show image
+        setTimeout(() => {
+          loader.style.display = 'none';
+          image.classList.add('loaded');
+          isLoading = false;
+        }, 50);
+        
+      } catch (error) {
+        console.error('Error loading image:', error);
+        loader.style.display = 'none';
+        isLoading = false;
+      }
+    }
+
+    // Close lightbox on background click
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeLightbox();
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (document.getElementById('lightbox').classList.contains('active')) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        } else if (e.key === 'ArrowRight' && !isLoading) {
+          nextImage();
+        } else if (e.key === 'ArrowLeft' && !isLoading) {
+          prevImage();
+        }
+      }
+    });
+
+    // Preload first few images on page load
+    window.addEventListener('load', function() {
+      for (let i = 0; i < Math.min(3, galleryImages.length); i++) {
+        preloadImage(galleryImages[i].src);
+      }
+    });
+  </script>
 </body>
 </html>
