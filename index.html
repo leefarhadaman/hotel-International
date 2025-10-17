@@ -210,7 +210,7 @@
       transform: translateY(-2px);
     }
 
-/* Enhanced Hero Section with Image Slider */
+    /* Enhanced Hero Section with Image Slider */
     .hero {
       height: 100vh;
       width: 100%;
@@ -221,6 +221,250 @@
       overflow: hidden;
     }
 
+
+
+    /* new content  */
+
+    /* Video Hero Section Styles */
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4) contrast(1.1);
+    }
+
+    .hero-video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4) contrast(1.1);
+    }
+
+    /* Remove old hero slider styles */
+    .hero-slider,
+    .hero-slide,
+    .hero-indicators,
+    .hero-nav {
+      display: none;
+    }
+
+    /* Outlets Section Styles */
+    .outlets-section {
+      background: linear-gradient(135deg, var(--gray-light) 0%, #fafbfc 100%);
+      width: 100%;
+      position: relative;
+    }
+
+    .outlets-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(212,175,55,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+      pointer-events: none;
+    }
+
+    .outlets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: clamp(3rem, 5vw, 4rem);
+      margin-top: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .outlet-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      position: relative;
+    }
+
+    .outlet-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .outlet-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .outlet-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .outlet-slider {
+      position: relative;
+      height: clamp(280px, 35vw, 350px);
+      overflow: hidden;
+    }
+
+    .outlet-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: scale(1.05);
+    }
+
+    .outlet-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .outlet-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .outlet-card:hover .outlet-slide.active img {
+      transform: scale(1.05);
+    }
+
+    .outlet-indicators {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.6rem;
+      z-index: 10;
+    }
+
+    .outlet-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .outlet-indicator.active {
+      background: var(--gold);
+      border-color: rgba(255, 255, 255, 0.8);
+      transform: scale(1.2);
+    }
+
+    .outlet-indicator:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: scale(1.1);
+    }
+
+    .outlet-content {
+      padding: clamp(2.5rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .outlet-content h3 {
+      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .outlet-content p {
+      color: var(--text-light);
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .outlet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--text-dark);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .outlet-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    }
+
+    .outlet-btn svg {
+      transition: transform 0.3s ease;
+    }
+
+    .outlet-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Mobile Responsive for Outlets */
+    @media (max-width: 768px) {
+      .outlets-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .outlet-slider {
+        height: 250px;
+      }
+
+      .outlet-content {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .outlet-slider {
+        height: 220px;
+      }
+
+      .outlet-content {
+        padding: 1.5rem 1rem;
+      }
+
+      .outlet-btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* end of new content  */
     .hero-slider {
       position: absolute;
       top: 0;
@@ -266,12 +510,10 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(
-        135deg,
-        rgba(0, 0, 0, 0.3) 0%,
-        rgba(0, 0, 0, 0.1) 50%,
-        rgba(0, 0, 0, 0.3) 100%
-      );
+      background: linear-gradient(135deg,
+          rgba(0, 0, 0, 0.3) 0%,
+          rgba(0, 0, 0, 0.1) 50%,
+          rgba(0, 0, 0, 0.3) 100%);
       z-index: 1;
     }
 
@@ -395,6 +637,7 @@
         opacity: 0;
         transform: translateY(30px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -406,6 +649,7 @@
         opacity: 0;
         transform: translateX(100px) scale(1.1);
       }
+
       to {
         opacity: 1;
         transform: translateX(0) scale(1);
@@ -417,6 +661,7 @@
         opacity: 0;
         transform: translateX(-100px) scale(1.1);
       }
+
       to {
         opacity: 1;
         transform: translateX(0) scale(1);
@@ -716,7 +961,7 @@
     }
 
     .room-card {
-      background: white;
+      background: #d7bb5dcd;
       border-radius: 25px;
       overflow: hidden;
       transition: all 0.4s ease;
@@ -773,10 +1018,10 @@
     }
 
     .room-card p {
-      color: var(--text-light);
+      color: var(--text-dark);
       font-weight: 400;
       line-height: 1.7;
-      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
     }
 
     /* Enhanced Amenities Section - Full Width */
@@ -1522,6 +1767,50 @@
         padding-right: 0.5rem;
       }
     }
+
+    .hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.about-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.8rem 1.2rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.feature-icon {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .about-features {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .feature-item {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
   </style>
 </head>
 
@@ -1537,7 +1826,6 @@
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="room.html">Rooms</a>
-        <a href="outlet.html">Outlet</a>
         <a href="contact.html">Contact</a>
         <button class="btn-primary" onclick="window.location.href='book_room.html'"
           style="margin-top: 1rem; width: 100%;">Book Stay</button>
@@ -1552,41 +1840,64 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="room.html">Rooms</a>
-      <a href="outlet.html">Outlet</a>
       <a href="contact.html">Contact</a>
       <button class="btn-primary" onclick="window.location.href='book_room.html'"
         style="margin-top: 1rem; width: 100%;">Book Stay</button>
     </div>
   </nav>
 
-  <!-- Enhanced Hero Section with Image Slider -->
+  <!-- Enhanced Hero Section with Video Background -->
   <section class="hero">
+    <div class="hero-video">
+      <video autoplay muted loop playsinline>
+        <source src="assets/vd.mp4" type="video/mp4">
+        <source src="assets/vd.webm" type="video/webm">
+        <!-- Fallback image if video doesn't load -->
+        <img src="assets/img/hoteloutdooe.jpg" alt="Hotel Royal International" loading="lazy">
+      </video>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+      <h1 class="playfair">Luxury Redefined - Hotel Royal International</h1>
+      <p class="hero-subtitle">From the prestigious Group of Hotel Royal</p>
+      <p>Where sophisticated elegance meets unparalleled hospitality. Experience the pinnacle of luxury accommodation,
+        tailored for discerning travelers, corporate executives, and families seeking extraordinary comfort.</p>
+      <button class="btn-primary" onclick="window.location.href='book_room.html'">Reserve Your Luxury
+        Experience</button>
+    </div>
+
+  </section>
+
+
+  <!-- Enhanced Hero Section with Image Slider -->
+  <!-- <section class="hero">
     <div class="hero-slider">
-      
-      <!-- Slide 1 -->
-      <div class="hero-slide active">
+       -->
+  <!-- Slide 1 -->
+  <!-- <div class="hero-slide active">
         <img src="assets/deluxe_double/SSP01188.JPG" 
              alt="Luxury Hotel Exterior" loading="lazy">
-      </div>
-      <!-- Slide 2 -->
-      <div class="hero-slide">
-        <img src="assets/twin/SSP01200.JPG" 
+      </div> -->
+  <!-- Slide 2 -->
+  <!-- <div class="hero-slide">
+        <img src="assets/img/receiption.JPG" 
              alt="Elegant Hotel Interior" loading="lazy">
-      </div>
-      <!-- Slide 3 -->
-      <div class="hero-slide">
-        <img src="assets/img/office.jpg" 
+      </div> -->
+  <!-- Slide 3 -->
+  <!-- <div class="hero-slide">
+        <img src="assets/superior/SSP01282 copy.jpg" 
              alt="Luxury Hotel Room" loading="lazy">
-      </div>
-      <!-- Slide 4 -->
-      <div class="hero-slide">
+      </div> -->
+  <!-- Slide 4 -->
+  <!-- <div class="hero-slide">
         <img src="assets/img/restro.JPG" 
              alt="Hotel Restaurant" loading="lazy">
       </div>
-    </div>
+    </div> -->
 
-    <!-- Navigation Arrows -->
-    <button class="hero-nav hero-nav-prev" onclick="prevHeroSlide()">
+  <!-- Navigation Arrows -->
+  <!-- <button class="hero-nav hero-nav-prev" onclick="prevHeroSlide()">
       <svg fill="currentColor" viewBox="0 0 24 24">
         <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
       </svg>
@@ -1595,21 +1906,192 @@
       <svg fill="currentColor" viewBox="0 0 24 24">
         <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
       </svg>
-    </button>
+    </button> -->
 
-    <!-- Hero Content -->
-    <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+  <!-- Hero Content -->
+  <!-- <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
       <h1 class="playfair">Luxury Redefined</h1>
       <p>Experience the perfect harmony of elegance, comfort, and personalized service in the heart of the city</p>
       <button class="btn-primary" onclick="window.location.href='book_room.html'">Reserve Your Experience</button>
-    </div>
+    </div> -->
 
-    <!-- Slide Indicators -->
-    <div class="hero-indicators">
+  <!-- Slide Indicators -->
+  <!-- <div class="hero-indicators">
       <span class="hero-indicator active" onclick="goToHeroSlide(0)"></span>
       <span class="hero-indicator" onclick="goToHeroSlide(1)"></span>
       <span class="hero-indicator" onclick="goToHeroSlide(2)"></span>
       <span class="hero-indicator" onclick="goToHeroSlide(3)"></span>
+    </div>
+  </section> -->
+
+  <!-- About Section - Full Width -->
+ <section class="section-full about-section" data-aos="fade-up">
+  <div class="section-container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="playfair">Prime Location in the Heart of Guwahati</h2>
+        <p>Hotel Royal International is strategically positioned near all major landmarks - just minutes from Lokpriya Gopinath Bordoloi International Airport, the sacred Kamakhya Temple, and Guwahati Railway Station.</p>
+        
+        <p>Our prime location eliminates travel stress while offering luxury accommodation with world-class amenities and personalized service.</p>
+        
+        <div class="about-features">
+          <div class="feature-item">
+            <span class="feature-icon">✈️</span>
+            <span>5 minutes from International Airport</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🏛️</span>
+            <span>Close to Kamakhya Temple</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🚂</span>
+            <span>Near Railway Station</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">👔</span>
+            <span>Corporate facilities</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">👨‍👩‍👧‍👦</span>
+            <span>Family friendly</span>
+          </div>
+        </div>
+        
+        <p>Part of the distinguished Group of Hotel Royal, we ensure every guest experiences exceptional hospitality and comfort.</p>
+        
+        <button class="btn-secondary" onclick="window.location.href='about.html'">Learn More</button>
+      </div>
+      <div class="about-image">
+        <img src="assets/img/hoteloutdooe.jpg" alt="Hotel Royal International" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+  <!-- Group of Royal Hotel Outlets Section -->
+  <section class="section-full outlets-section" data-aos="fade-up">
+    <div class="section-container">
+      <h2 class="section-title playfair">Group of Royal Hotel</h2>
+      <div class="outlets-grid">
+
+        <!-- Royal Hotel Dharapur -->
+        <div class="outlet-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="outlet-slider">
+            <div class="outlet-slide active">
+              <img src="assets/outlets/royal-dharapur-1.jpg" alt="Royal Hotel Dharapur Exterior" loading="lazy">
+            </div>
+            <div class="outlet-slide">
+              <img src="assets/outlets/royal-dharapur-2.jpg" alt="Royal Hotel Dharapur Lobby" loading="lazy">
+            </div>
+            <div class="outlet-slide">
+              <img src="assets/outlets/royal-dharapur-3.jpg" alt="Royal Hotel Dharapur Room" loading="lazy">
+            </div>
+            <div class="outlet-indicators">
+              <span class="outlet-indicator active" onclick="goToOutletSlide(0, 0)"></span>
+              <span class="outlet-indicator" onclick="goToOutletSlide(0, 1)"></span>
+              <span class="outlet-indicator" onclick="goToOutletSlide(0, 2)"></span>
+            </div>
+          </div>
+          <div class="outlet-content">
+            <h3>Hotel Royal Palace</h3>
+            <p>Experience the best of both luxury and comfort at our boutique hotel in Guwahati. Hotel Royal Palace, one of the premier boutique hotels in Guwahati, Assam, offers a blend of modern amenities and traditional hospitality. Ideally located on Apurba Sinha Path near Zoo Tiniali, the hotel offers easy access to top attractions like Guwahati Zoo, Maa Kamakhya Temple, Railway Station, bustling markets, and major business hubs.</p>
+            <a href="https://royalpalace.co.in" target="_blank" rel="noopener noreferrer" class="outlet-btn">
+              Visit Website
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Royal Palace Heritage -->
+        <div class="outlet-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="outlet-slider">
+            <div class="outlet-slide active">
+              <img src="assets/outlets/royal-palace-1.jpg" alt="Royal Palace Heritage Exterior" loading="lazy">
+            </div>
+            <div class="outlet-slide">
+              <img src="assets/outlets/royal-palace-2.jpg" alt="Royal Palace Heritage Interior" loading="lazy">
+            </div>
+            <div class="outlet-slide">
+              <img src="assets/outlets/royal-palace-3.jpg" alt="Royal Palace Heritage Suite" loading="lazy">
+            </div>
+            <div class="outlet-indicators">
+              <span class="outlet-indicator active" onclick="goToOutletSlide(1, 0)"></span>
+              <span class="outlet-indicator" onclick="goToOutletSlide(1, 1)"></span>
+              <span class="outlet-indicator" onclick="goToOutletSlide(1, 2)"></span>
+            </div>
+          </div>
+          <div class="outlet-content">
+            <h3>Hotel Royal</h3>
+            <p>Hotel Royal places you right at the heart of Guwahati’s hustle and charm. With easy access to the city’s major hotspots, our hotel is the perfect launchpad for your Assam adventures.</p>
+            <a href="http://hotelroyal.co.in" target="_blank" rel="noopener noreferrer" class="outlet-btn">
+              Visit Website
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- Enhanced Rooms Section - Full Width -->
+  <section class="section-full">
+    <div class="section-container">
+      <h2 class="section-title playfair" data-aos="fade-up">Signature Accommodations</h2>
+      <div class="rooms-grid">
+
+        <!-- Deluxe Double Room -->
+        <a href="room_deluxe.html" class="room-card" data-aos="fade-up" data-aos-delay="100">
+          <img src="assets/deluxe_double/SSP01188.JPG" alt="Deluxe Double Room" class="room-image">
+          <div class="room-content">
+            <h4>Deluxe Double Room</h4>
+            <p>
+              Experience refined comfort in our Deluxe Double Room — ideal for family/corporates/travellers.
+              Featuring plush bedding, elegant interiors, and peaceful city views, it’s a perfect retreat after a long
+              day.
+            </p>
+          </div>
+        </a>
+
+        <!-- Deluxe Twin Bed Room -->
+        <a href="room_suite.html" class="room-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="assets/twin/SSP01200.JPG" alt="Deluxe Twin Bed Room" class="room-image">
+          <div class="room-content">
+            <h4>Deluxe Twin Bed Room</h4>
+            <p>
+              Designed for families or friends traveling together, the Deluxe Twin Bed Room offers modern comfort, ample
+              space, — the ideal mix of relaxation and togetherness.
+            </p>
+          </div>
+        </a>
+
+        <!-- Superior Room -->
+        <a href="room_executive.html" class="room-card" data-aos="fade-up" data-aos-delay="300">
+          <img src="assets/superior/SSP01282 copy.jpg" alt="Superior Room" class="room-image">
+          <div class="room-content">
+            <h4>Superior Room</h4>
+            <p>
+              Perfect for business and leisure guests alike, the Superior Room features a spacious layout, work desk,
+              and high-speed Wi-Fi —
+              balancing productivity with contemporary luxury.
+            </p>
+          </div>
+        </a>
+
+      </div>
     </div>
   </section>
 
@@ -1639,7 +2121,7 @@
                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
           </div>
-          <h3>Friendly Assistance</h3>
+          <h3>Friendly Assistance 24x7</h3>
           <p>Our staff is always ready to help and make your stay comfortable and enjoyable.</p>
         </div>
 
@@ -1658,78 +2140,6 @@
     </div>
   </section>
 
-
-  <!-- About Section - Full Width -->
-  <section class="section-full about-section" data-aos="fade-up">
-    <div class="section-container">
-      <div class="about-content">
-        <div class="about-text">
-          <h2 class="playfair">A Legacy of Grandeur</h2>
-          <p>For more than two decades, Hotel Royal International has been a symbol of timeless elegance and warm
-            hospitality. Nestled in the heart of the city, we take pride in offering our guests an experience that
-            blends royal comfort with modern sophistication.</p>
-          <p>Every space within our hotel is crafted with care — from the handpicked décor to our exceptional amenities
-            — ensuring that each stay is as memorable as it is luxurious. At Hotel Royal International, we believe true
-            hospitality lies in attention to detail and the art of making every guest feel truly at home.</p>
-          <button class="btn-secondary" onclick="window.location.href='about.html'">Discover Our Heritage</button>
-        </div>
-        <div class="about-image">
-          <img src="assets/img/outdoor.jpg"
-            alt="Hotel Royal International Heritage" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Enhanced Rooms Section - Full Width -->
-  <section class="section-full">
-    <div class="section-container">
-      <h2 class="section-title playfair" data-aos="fade-up">Signature Accommodations</h2>
-      <div class="rooms-grid">
-
-        <!-- Deluxe Double Room -->
-        <a href="room_deluxe.html" class="room-card" data-aos="fade-up" data-aos-delay="100">
-          <img src="assets/deluxe_double/SSP01188.JPG" alt="Deluxe Double Room" class="room-image">
-          <div class="room-content">
-            <h4>Deluxe Double Room</h4>
-            <p>
-              Experience refined comfort in our Deluxe Double Room — ideal for couples or solo travelers.
-              Featuring plush bedding, elegant interiors, and peaceful city views, it’s a perfect retreat after a long
-              day.
-            </p>
-          </div>
-        </a>
-
-        <!-- Deluxe Twin Bed Room -->
-        <a href="room_suite.html" class="room-card" data-aos="fade-up" data-aos-delay="200">
-          <img src="assets/twin/SSP01200.JPG" alt="Deluxe Twin Bed Room" class="room-image">
-          <div class="room-content">
-            <h4>Deluxe Twin Bed Room</h4>
-            <p>
-              Designed for families or friends traveling together, the Deluxe Twin Bed Room offers modern comfort, ample
-              space,
-              and a private balcony — the ideal mix of relaxation and togetherness.
-            </p>
-          </div>
-        </a>
-
-        <!-- Superior Room -->
-        <a href="room_executive.html" class="room-card" data-aos="fade-up" data-aos-delay="300">
-          <img src="assets/superior/SSP01281 copy.jpg" alt="Superior Room" class="room-image">
-          <div class="room-content">
-            <h4>Superior Room</h4>
-            <p>
-              Perfect for business and leisure guests alike, the Superior Room features a spacious layout, work desk,
-              and high-speed Wi-Fi —
-              balancing productivity with contemporary luxury.
-            </p>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
 
 
   <!-- Stats Section - Full Width -->
@@ -1799,12 +2209,8 @@
               stands apart. The blend of traditional Indian hospitality with modern amenities is incredible. The staff's
               warmth and professionalism made my business trip both productive and comfortable.</p>
             <div class="testimonial-author">
-              <!-- <div class="author-avatar">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=90" alt="Vikram Singh">
-            </div> -->
               <div class="author-info">
                 <h5>Vikram Singh</h5>
-                <!-- <p>Managing Partner, Singh & Associates</p> -->
               </div>
             </div>
           </div>
@@ -1816,9 +2222,6 @@
               perfectly executed, from the elegant décor to the delicious multi-cuisine buffet. The team made our
               special day truly unforgettable. Highly recommended for any celebration.</p>
             <div class="testimonial-author">
-              <!-- <div class="author-avatar">
-              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=90" alt="Kavya Patel">
-            </div> -->
               <div class="author-info">
                 <h5>Kavya Patel</h5>
                 <!-- <p>Founder, Creative Minds Agency</p> -->
@@ -1876,7 +2279,10 @@
       <!-- Contact Information Section -->
       <div class="footer-section">
         <h4>Contact Information</h4>
-        <p>Chowk, near Supriya Garden,<br>Dharapur, Guwahati, Assam 781017</p>
+        <p>Hotel Royal International<br> 
+Near Supriya Garden <br>
+Dharapur Chowk
+Guwahati 781017</p>
         <a href="tel:+919922002425">+91 99220 02425</a>
         <a href="tel:+919212683498">+91 92126 83498</a>
         <a href="mailto:royalinternationalguwahati@gmail.com">royalinternationalguwahati@gmail.com</a>
@@ -1889,14 +2295,13 @@
         <a href="home.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="room.html">Rooms</a>
-        <a href="outlet.html">Outlet</a>
         <a href="contact.html">Contact Us</a>
       </div>
 
       <!-- Stay Connected Section -->
-      <div class="footer-section">
+      <div class="footer-section" style="display: flex;flex-direction: column; align-items: center;">
         <h4>Stay Connected</h4>
-        <p>Follow us for exclusive offers, banquet updates, and luxury travel inspiration</p>
+        <p>Follow us for exclusive offers, <br> banquet updates, and luxury travel inspiration</p>
         <div class="social-links">
           <a href="#" aria-label="Instagram">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
@@ -1997,24 +2402,6 @@
       }, 6000);
     });
 
-    // Modal functionality
-    // function openModal() {
-    //   document.getElementById('bookingModal').classList.add('show');
-    //   document.body.style.overflow = 'hidden';
-    // }
-
-    // function closeModal() {
-    //   document.getElementById('bookingModal').classList.remove('show');
-    //   document.body.style.overflow = 'auto';
-    // }
-
-    // Close modal on outside click
-    // document.getElementById('bookingModal').addEventListener('click', function (e) {
-    //   if (e.target === this) {
-    //     closeModal();
-    //   }
-    // });
-
     // Enhanced navbar scroll effect
     window.addEventListener('scroll', function () {
       const nav = document.querySelector('.nav');
@@ -2099,10 +2486,10 @@
       // Remove active class from current slide and indicator
       heroSlides[currentHeroSlide].classList.remove('active');
       heroIndicators[currentHeroSlide].classList.remove('active');
-      
+
       // Update current slide index
       currentHeroSlide = index;
-      
+
       // Add active class to new slide and indicator
       heroSlides[currentHeroSlide].classList.add('active');
       heroIndicators[currentHeroSlide].classList.add('active');
@@ -2119,7 +2506,7 @@
     }
 
     // Auto-advance hero slider
-    let heroInterval = setInterval(nextHeroSlide, 5000);
+    let heroInterval = setInterval(nextHeroSlide, 500);
 
     // Pause hero slider on hover
     const heroSection = document.querySelector('.hero');
@@ -2184,6 +2571,52 @@
         img.src = url;
       });
     }
+
+
+    // Outlet Slider Functionality
+    const outletSliders = document.querySelectorAll('.outlet-card');
+    let outletIntervals = [];
+
+    // Initialize outlet sliders
+    outletSliders.forEach((card, cardIndex) => {
+      const slides = card.querySelectorAll('.outlet-slide');
+      const indicators = card.querySelectorAll('.outlet-indicator');
+      let currentSlide = 0;
+
+      // Auto-advance outlet slider
+      const interval = setInterval(() => {
+        goToOutletSlide(cardIndex, (currentSlide + 1) % slides.length);
+      }, 4000);
+
+      outletIntervals.push(interval);
+
+      // Pause on hover
+      card.addEventListener('mouseenter', () => {
+        clearInterval(outletIntervals[cardIndex]);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        outletIntervals[cardIndex] = setInterval(() => {
+          const currentSlideIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+          goToOutletSlide(cardIndex, (currentSlideIndex + 1) % slides.length);
+        }, 4000);
+      });
+    });
+
+    function goToOutletSlide(cardIndex, slideIndex) {
+      const card = outletSliders[cardIndex];
+      const slides = card.querySelectorAll('.outlet-slide');
+      const indicators = card.querySelectorAll('.outlet-indicator');
+
+      // Remove active class from all slides and indicators
+      slides.forEach(slide => slide.classList.remove('active'));
+      indicators.forEach(indicator => indicator.classList.remove('active'));
+
+      // Add active class to selected slide and indicator
+      slides[slideIndex].classList.add('active');
+      indicators[slideIndex].classList.add('active');
+    }
+
 
     // Initialize preloading
     window.addEventListener('load', preloadHeroImages);

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book Your Stay - Goldleaf Hotel</title>
+  <title>Book Your Stay - Hotel Royal International</title>
 
   <!-- Google Fonts -->
   <link
@@ -38,10 +38,6 @@
       box-sizing: border-box;
     }
 
-    html {
-      overflow-x: hidden;
-    }
-
     body {
       font-family: 'Inter', sans-serif;
       font-weight: 400;
@@ -49,22 +45,11 @@
       color: var(--text-dark);
       background: var(--white);
       overflow-x: hidden;
-      max-width: 100vw;
     }
 
     .playfair {
       font-family: 'Playfair Display', serif;
       font-weight: 700;
-    }
-
-    /* Container width control */
-    .container {
-      width: 100%;
-      max-width: 100vw;
-      margin: 0 auto;
-      padding-left: 1rem;
-      padding-right: 1rem;
-      box-sizing: border-box;
     }
 
     /* Navigation */
@@ -104,12 +89,6 @@
       border-radius: 8px;
     }
 
-    .logo-text {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
     .nav-links {
       display: flex;
       gap: 2rem;
@@ -121,7 +100,6 @@
       color: var(--text-dark);
       font-weight: 500;
       font-size: 0.95rem;
-      letter-spacing: 0.3px;
       transition: all 0.3s ease;
       position: relative;
       padding: 0.5rem 0;
@@ -129,21 +107,6 @@
 
     .nav-links a:hover {
       color: var(--gold-dark);
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gold);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
     }
 
     .mobile-menu-btn {
@@ -162,26 +125,11 @@
       right: 0;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
       padding: 1rem 2rem;
     }
 
     .mobile-menu.active {
       display: block;
-    }
-
-    .mobile-menu a {
-      display: block;
-      padding: 1rem;
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 500;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-    }
-
-    .mobile-menu a:hover {
-      color: var(--gold-dark);
-      background: var(--cream);
     }
 
     /* Button Styles */
@@ -197,7 +145,6 @@
       transition: all 0.3s ease;
       text-decoration: none;
       display: inline-block;
-      letter-spacing: 0.5px;
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
     }
 
@@ -218,7 +165,6 @@
       transition: all 0.3s ease;
       text-decoration: none;
       display: inline-block;
-      letter-spacing: 0.5px;
     }
 
     .btn-secondary:hover {
@@ -227,57 +173,12 @@
       transform: translateY(-2px);
     }
 
-    .mobile-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-      padding: 1rem;
-      transform: translateY(-100%);
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-      max-height: 0;
-      overflow: hidden;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .mobile-menu.active {
-      transform: translateY(0);
-      opacity: 1;
-      visibility: visible;
-      max-height: 500px;
-    }
-
-    .mobile-menu a {
-      display: block;
-      padding: 1rem 0;
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 500;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-      transition: all 0.2s ease;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .mobile-menu a:hover {
-      color: var(--gold-dark);
-      background: var(--cream);
-      padding-left: 1rem;
-    }
-
     /* Breadcrumb */
     .breadcrumb {
       background: var(--cream);
       padding: 1rem 0;
       margin-top: 80px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-      width: 100%;
     }
 
     .breadcrumb-nav {
@@ -286,125 +187,84 @@
       gap: 0.5rem;
       font-size: 0.9rem;
       color: var(--text-light);
-      flex-wrap: wrap;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
 
     .breadcrumb-nav a {
       color: var(--gold-dark);
       text-decoration: none;
-      transition: color 0.2s ease;
     }
 
-    .breadcrumb-nav a:hover {
-      color: var(--text-dark);
-    }
-
-    .breadcrumb-nav span {
-      color: var(--text-light);
-    }
-
-    /* Section Styles */
-    .section {
-      width: 100%;
-      padding: clamp(2rem, 5vw, 4rem) 0;
-      overflow-x: hidden;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: clamp(1rem, 2vw, 1.5rem);
-      color: var(--text-dark);
-      font-family: 'Playfair Display', serif;
-      line-height: 1.2;
-    }
-
-    .section-subtitle {
-      font-size: clamp(0.95rem, 2vw, 1.2rem);
-      color: var(--text-light);
-      text-align: center;
-      margin-bottom: clamp(2rem, 4vw, 3rem);
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.6;
-    }
-
-    /* Booking Container */
+    /* Main Content */
     .booking-container {
-      max-width: 1200px;
+      max-width: 1400px;
       margin: 0 auto;
+      padding: clamp(2rem, 5vw, 4rem) 2rem;
       display: grid;
-      grid-template-columns: 1fr 350px;
-      gap: clamp(2rem, 4vw, 3rem);
+      grid-template-columns: 1fr 400px;
+      gap: clamp(2rem, 5vw, 4rem);
       align-items: start;
     }
 
-    /* Booking Form */
+    /* Form Styles */
     .booking-form {
       background: white;
-      padding: clamp(1.5rem, 4vw, 2.5rem);
-      border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-      border: 1px solid #f0f0f0;
-      width: 100%;
-      max-width: 100%;
+      border-radius: 20px;
+      padding: clamp(2rem, 4vw, 3rem);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .form-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: clamp(1.5rem, 3vw, 2rem);
+      color: var(--text-dark);
+      text-align: center;
     }
 
     .form-section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
 
     .form-section h3 {
-      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
       color: var(--text-dark);
-      font-family: 'Playfair Display', serif;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .form-section h3::before {
-      content: '';
-      width: 4px;
-      height: 20px;
-      background: var(--gold);
-      border-radius: 2px;
-    }
-
-    .form-group {
       margin-bottom: 1.5rem;
-      width: 100%;
+      font-weight: 600;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
     }
 
     .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-dark);
-      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border: 2px solid #e9ecef;
-      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
       font-size: 0.95rem;
       transition: all 0.3s ease;
-      font-family: 'Inter', sans-serif;
       background: white;
-      box-sizing: border-box;
     }
 
     .form-group input:focus,
@@ -422,76 +282,52 @@
 
     /* Room Selection */
     .room-options {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 1rem;
+      margin-top: 1rem;
     }
 
     .room-option {
-      border: 2px solid #e9ecef;
-      border-radius: 12px;
-      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 2px solid #e1e5e9;
+      border-radius: 15px;
+      padding: 1.5rem;
       cursor: pointer;
       transition: all 0.3s ease;
       position: relative;
-      width: 100%;
-      box-sizing: border-box;
     }
 
     .room-option:hover {
-      border-color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.02);
+      border-color: var(--gold);
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.1);
     }
 
     .room-option.selected {
       border-color: var(--gold);
       background: rgba(212, 175, 55, 0.05);
+      box-shadow: 0 5px 20px rgba(212, 175, 55, 0.15);
     }
 
     .room-option input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
+      display: none;
     }
 
     .room-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.5rem;
-      gap: 1rem;
+      align-items: center;
     }
 
     .room-name {
-      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      font-size: 1.1rem;
       font-weight: 600;
       color: var(--text-dark);
-      font-family: 'Playfair Display', serif;
-      line-height: 1.2;
     }
 
     .room-price {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 700;
+      font-size: 1.1rem;
+      font-weight: 600;
       color: var(--gold-dark);
-      font-family: 'Playfair Display', serif;
-      white-space: nowrap;
-    }
-
-    .room-description {
-      color: var(--text-light);
-      font-size: clamp(0.8rem, 1.8vw, 0.85rem);
-      line-height: 1.4;
-    }
-
-    /* Error States */
-    .error {
-      border-color: var(--error) !important;
-    }
-
-    .error-message {
-      color: var(--error);
-      font-size: 0.8rem;
-      margin-top: 0.25rem;
     }
 
     /* Submit Button */
@@ -499,307 +335,186 @@
       width: 100%;
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
       color: var(--text-dark);
-      padding: clamp(0.8rem, 2vw, 1rem) 2rem;
+      padding: 1rem 2rem;
       border: none;
       border-radius: 50px;
       font-weight: 600;
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-size: 1.1rem;
       cursor: pointer;
       transition: all 0.3s ease;
-      letter-spacing: 0.5px;
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      margin-top: 2rem;
     }
 
-    .submit-btn:hover {
+    .submit-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
     }
 
     .submit-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
-      transform: none;
     }
 
     /* Booking Summary */
     .booking-summary {
       background: white;
-      padding: clamp(1.5rem, 3vw, 2rem);
-      border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-      border: 1px solid #f0f0f0;
-      height: fit-content;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.1);
       position: sticky;
-      top: 2rem;
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-    }
-
-    .summary-header {
-      text-align: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e9ecef;
+      top: 100px;
+      height: fit-content;
     }
 
     .summary-title {
-      font-size: clamp(1.2rem, 3vw, 1.4rem);
-      font-weight: 700;
+      font-size: 1.5rem;
       color: var(--text-dark);
-      font-family: 'Playfair Display', serif;
-      margin-bottom: 0.5rem;
-    }
-
-    .summary-dates {
-      color: var(--text-light);
-      font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.75rem;
     }
 
     .summary-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
-      padding: 0.5rem 0;
-      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .summary-price {
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
     .summary-item.total {
       border-top: 2px solid var(--gold);
       padding-top: 1rem;
-      margin-top: 1.5rem;
-      font-weight: 700;
+      margin-top: 1rem;
+      font-size: 1.1rem;
     }
 
-    .summary-label {
-      color: var(--text-dark);
-      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
-      flex: 1;
-    }
-
-    .summary-price {
-      color: var(--gold-dark);
-      font-weight: 600;
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      text-align: right;
-    }
-
+    .summary-item.total .summary-label,
     .summary-item.total .summary-price {
-      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
       font-weight: 700;
-    }
-
-    /* Booking Benefits */
-    .booking-benefits {
-      background: var(--cream);
-      padding: clamp(1rem, 2.5vw, 1.5rem);
-      border-radius: 12px;
-      margin-top: 1.5rem;
-    }
-
-    .benefits-title {
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .benefit-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      font-size: clamp(0.8rem, 1.6vw, 0.85rem);
-      color: var(--text-light);
-      line-height: 1.4;
-    }
-
-    .benefit-item::before {
-      content: '✓';
+      font-size: 1.2rem;
       color: var(--gold-dark);
-      font-weight: bold;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
+    }
+
+    /* Error Styles */
+    .error {
+      border-color: var(--error) !important;
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1) !important;
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+      min-height: 1.2rem;
     }
 
     /* Success Modal */
-    .success-modal {
+    .modal {
+      display: none;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(5px);
-      z-index: 10000;
-      display: none;
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.show {
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 2rem;
-      box-sizing: border-box;
-      opacity: 0;
-      transition: all 0.3s ease;
     }
 
-    .success-modal.show {
-      display: flex;
-      opacity: 1;
-    }
-
-    .success-modal-content {
+    .modal-content {
       background: white;
+      padding: clamp(2rem, 4vw, 3rem);
       border-radius: 20px;
-      padding: clamp(2rem, 5vw, 3rem);
       max-width: 500px;
       width: 100%;
       text-align: center;
-      position: relative;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      transform: scale(0.8);
+      transform: scale(0.9);
       transition: transform 0.3s ease;
     }
 
-    .success-modal.show .success-modal-content {
+    .modal.show .modal-content {
       transform: scale(1);
     }
 
-    .success-icon {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, var(--success) 0%, #2ECC71 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 2rem;
-      animation: successPulse 2s infinite;
-    }
-
-    @keyframes successPulse {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7);
-      }
-
-      70% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 10px rgba(39, 174, 96, 0);
-      }
-
-      100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(39, 174, 96, 0);
-      }
-    }
-
-    .success-icon svg {
-      width: 40px;
-      height: 40px;
-      color: white;
-    }
-
-    .success-title {
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      font-weight: 700;
-      color: var(--text-dark);
-      font-family: 'Playfair Display', serif;
+    .modal h3 {
       margin-bottom: 1rem;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      color: var(--text-dark);
     }
 
-    .success-message {
-      font-size: clamp(1rem, 2vw, 1.1rem);
+    .modal p {
       color: var(--text-light);
+      margin-bottom: 2rem;
       line-height: 1.6;
-      margin-bottom: 2rem;
-    }
-
-    .booking-reference {
-      background: var(--cream);
-      padding: 1.5rem;
-      border-radius: 12px;
-      margin-bottom: 2rem;
-      border-left: 4px solid var(--gold);
-    }
-
-    .reference-title {
-      font-size: 0.9rem;
-      color: var(--text-light);
-      margin-bottom: 0.5rem;
-      font-weight: 500;
     }
 
     .reference-number {
-      font-size: 1.2rem;
-      font-weight: 700;
+      background: var(--cream);
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      font-size: 1.1rem;
       color: var(--gold-dark);
-      font-family: 'Playfair Display', serif;
-      letter-spacing: 1px;
+      margin: 1rem 0;
+      border: 2px solid var(--gold);
     }
 
-    .success-actions {
+    .modal-buttons {
       display: flex;
       gap: 1rem;
       justify-content: center;
-      flex-wrap: wrap;
     }
 
-    .success-actions .btn-primary {
-      min-width: 140px;
-    }
-
-    .success-actions .btn-secondary {
-      min-width: 140px;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: rgba(0, 0, 0, 0.1);
-      border: none;
-      width: 35px;
-      height: 35px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-      color: var(--text-light);
-    }
-
-    .modal-close:hover {
-      background: rgba(0, 0, 0, 0.2);
-      color: var(--text-dark);
-    }
-
-    /* Footer */
+    /* Footer Styles */
     .footer {
       background: var(--text-dark);
       color: white;
       width: 100%;
     }
-
+    
     .footer-content {
       max-width: 1400px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: clamp(2rem, 4vw, 3rem);
-      padding: clamp(3rem, 5vw, 4rem) 1rem 2rem;
+      gap: clamp(2rem, 4vw, 4rem);
+      padding: clamp(4rem, 6vw, 6rem) 2rem clamp(2rem, 3vw, 3rem);
     }
-
+    
     .footer-section h4 {
       color: var(--gold);
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: clamp(1.1rem, 1.5vw, 1.2rem);
     }
-
+    
     .footer-section p,
     .footer-section a {
       color: rgba(255, 255, 255, 0.7);
@@ -808,22 +523,22 @@
       display: block;
       transition: color 0.3s ease;
       font-weight: 400;
-      font-size: 0.9rem;
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
     }
-
+    
     .footer-section a:hover {
       color: var(--gold);
     }
-
+    
     .social-links {
       display: flex;
       gap: 1rem;
       margin-top: 1rem;
     }
-
+    
     .social-links a {
-      width: 40px;
-      height: 40px;
+      width: 45px;
+      height: 45px;
       background: rgba(212, 175, 55, 0.2);
       border-radius: 50%;
       display: flex;
@@ -831,27 +546,26 @@
       justify-content: center;
       transition: all 0.3s ease;
     }
-
+    
     .social-links a:hover {
       background: var(--gold);
+      color: var(--text-dark);
       transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
     }
-
+    
     .footer-bottom {
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 2rem;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: rgba(255, 255, 255, 0.5);
-      font-size: 0.85rem;
+      font-size: clamp(0.8rem, 1vw, 0.9rem);
       font-weight: 300;
     }
-
-    /* Enhanced Footer CSS with Logo Section */
 
     /* Logo Section Styling */
     .footer-section.logo-section {
       flex: 1.5;
-      /* Make logo section slightly larger */
     }
 
     .footer-logo {
@@ -891,13 +605,6 @@
       font-style: italic;
       margin: 0;
       line-height: 1.4;
-    }
-
-    /* Enhanced Footer Bottom */
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 2rem;
-      margin-top: 3rem;
     }
 
     .footer-copyright {
@@ -946,271 +653,94 @@
       width: 100%;
     }
 
-    /* Responsive adjustments for footer */
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .booking-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .booking-summary {
+        position: relative;
+        top: auto;
+        order: -1;
+      }
+    }
+
     @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .nav-container,
+      .breadcrumb-nav,
+      .booking-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .modal-buttons {
+        flex-direction: column;
+      }
+
       .footer-content {
         grid-template-columns: 1fr;
         gap: 2rem;
         text-align: center;
       }
-
+      
       .footer-section.logo-section {
         order: -1;
-        /* Logo section appears first on mobile */
       }
-
+      
       .footer-logo {
         justify-content: center;
         flex-direction: column;
         gap: 0.8rem;
       }
-
+      
       .footer-logo-img {
         width: 50px;
         height: 50px;
       }
-
+      
       .footer-copyright {
         flex-direction: column;
         text-align: center;
         gap: 0.5rem;
       }
-
+      
       .developer-credit {
         text-align: center;
       }
     }
 
     @media (max-width: 480px) {
+      .booking-form,
+      .booking-summary {
+        padding: 1.5rem 1rem;
+      }
+
       .footer-hotel-name {
         font-size: 1.2rem;
       }
-
+      
       .footer-tagline {
         font-size: 0.85rem;
       }
-
+      
       .footer-logo-img {
         width: 45px;
         height: 45px;
-      }
-    }
-
-    /* Enhanced social links hover effects */
-    .social-links a:hover {
-      background: var(--gold);
-      color: var(--text-dark);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
-    }
-
-
-    /* Mobile Responsive */
-    @media (max-width: 1024px) {
-      .booking-container {
-        grid-template-columns: 1fr 300px;
-        gap: 2rem;
-      }
-
-      .booking-summary {
-        top: 1rem;
-      }
-    }
-
-    /* Modal Styles */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 2000;
-      backdrop-filter: blur(10px);
-    }
-
-    .modal.show {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-
-    .modal-content {
-      background: white;
-      padding: clamp(2rem, 4vw, 3rem);
-      border-radius: 20px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-      transform: scale(0.9);
-      transition: transform 0.3s ease;
-    }
-
-    .modal.show .modal-content {
-      transform: scale(1);
-    }
-
-    .modal h3 {
-      margin-bottom: 2rem;
-      font-size: clamp(1.3rem, 2vw, 1.5rem);
-      color: var(--text-dark);
-    }
-
-    .modal-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .close-modal {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      margin-top: 1rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none !important;
-      }
-
-      .mobile-menu-btn {
-        display: block !important;
-      }
-
-      .breadcrumb {
-        margin-top: 70px;
-      }
-
-      .container {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
-      }
-
-      .booking-container {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .booking-summary {
-        order: -1;
-        position: static;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .room-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-
-      .room-price {
-        align-self: flex-end;
-      }
-
-      .success-actions {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .success-actions .btn-primary,
-      .success-actions .btn-secondary {
-        width: 100%;
-        max-width: 250px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-      }
-
-      .mobile-menu {
-        padding: 0.75rem;
-      }
-
-      .booking-form,
-      .booking-summary {
-        padding: 1.25rem;
-      }
-
-      .room-option {
-        padding: 1rem;
-      }
-
-      .room-header {
-        gap: 0.25rem;
-      }
-
-      .success-modal {
-        padding: 1rem;
-      }
-
-      .success-modal-content {
-        padding: 2rem 1.5rem;
-      }
-
-      .success-icon {
-        width: 60px;
-        height: 60px;
-        margin-bottom: 1.5rem;
-      }
-
-      .success-icon svg {
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .logo img {
-        width: 35px;
-        height: 35px;
-      }
-
-      .nav-container {
-        padding: 0 0.5rem;
-      }
-
-      .container {
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
-      }
-
-      .booking-form,
-      .booking-summary {
-        padding: 1rem;
-      }
-
-      .room-option {
-        padding: 0.75rem;
-      }
-
-      .success-modal-content {
-        padding: 1.5rem 1rem;
-      }
-    }
-
-    /* Small tablet adjustments */
-    @media (min-width: 481px) and (max-width: 768px) {
-      .form-row {
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-
-      .room-header {
-        flex-direction: row;
-        align-items: center;
-        gap: 1rem;
       }
     }
   </style>
@@ -1221,16 +751,14 @@
   <nav class="nav">
     <div class="nav-container">
       <a href="index.html" class="logo">
-        <img src="assets/img/logo.png" alt="Hotel Royal International Hotel">
-        <!-- <span class="logo-text playfair">Hotel Royal International</span> -->
+        <img src="assets/img/logo.png" alt="Hotel Royal International">
       </a>
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="room.html" style="color: var(--gold-dark);">Rooms</a>
-        <a href="outlet.html">Outlet</a>
+        <a href="room.html">Rooms</a>
         <a href="contact.html">Contact</a>
-        <button class="btn-primary" onclick="window.location='book_room.html'">Book Stay</button>
+        <button class="btn-primary" onclick="window.location.href='book_room.html'">Book Stay</button>
       </div>
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1242,232 +770,200 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="room.html">Rooms</a>
-      <a href="outlet.html">Outlet</a>
       <a href="contact.html">Contact</a>
-      <button class="btn-primary" onclick="window.location='book_room.html'; toggleMobileMenu()" style="margin-top: 1rem; width: 100%;">Book
-        Stay</button>
+      <button class="btn-primary" onclick="window.location.href='book_room.html'">Book Stay</button>
     </div>
   </nav>
 
   <!-- Breadcrumb -->
-  <section class="breadcrumb">
-    <div class="container">
-      <nav class="breadcrumb-nav" data-aos="fade-right">
-        <a href="index.html">Home</a>
-        <span>•</span>
-        <span>Book Your Stay</span>
-      </nav>
+  <div class="breadcrumb">
+    <div class="breadcrumb-nav">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Book Your Stay</span>
     </div>
-  </section>
+  </div>
 
-  <!-- Booking Section -->
-  <section class="section">
-    <div class="container">
-      <h1 class="section-title" data-aos="fade-up">Book Your Stay</h1>
-      <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Experience luxury and elegance at Goldleaf
-        Hotel. Select your perfect accommodation and enjoy world-class amenities.</p>
+  <!-- Main Content -->
+  <div class="booking-container">
+    <!-- Booking Form -->
+    <form class="booking-form" data-aos="fade-right" id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+      <h1 class="form-title playfair">Reserve Your Stay</h1>
+      
+      <!-- Web3Forms Hidden Fields -->
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      <input type="hidden" name="subject" value="New Hotel Booking - Hotel Royal International">
+      <input type="checkbox" name="botcheck" style="display: none;">
 
-      <div class="booking-container">
-        <!-- Booking Form -->
-        <form class="booking-form" data-aos="fade-right" id="bookingForm">
-          <!-- Guest Information -->
-          <div class="form-section">
-            <h3>Guest Information</h3>
+      <!-- 1. Room Selection (FIRST) -->
+      <div class="form-section">
+        <h3>1. Select Your Room</h3>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="firstName">First Name *</label>
-                <input type="text" id="firstName" name="firstName" required>
-                <div class="error-message" id="firstNameError"></div>
-              </div>
-              <div class="form-group">
-                <label for="lastName">Last Name *</label>
-                <input type="text" id="lastName" name="lastName" required>
-                <div class="error-message" id="lastNameError"></div>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" required>
-                <div class="error-message" id="emailError"></div>
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" required>
-                <div class="error-message" id="phoneError"></div>
-              </div>
+        <div class="room-options">
+          <div class="room-option" onclick="selectRoom('deluxe', 2500)">
+            <input type="radio" name="roomType" value="deluxe" id="deluxe">
+            <div class="room-header">
+              <div class="room-name">Deluxe Double Room</div>
+              <div class="room-price">₹2,500/night</div>
             </div>
           </div>
 
-          <!-- Stay Details -->
-          <div class="form-section">
-            <h3>Stay Details</h3>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="checkin">Check-in Date *</label>
-                <input type="date" id="checkin" name="checkin" required>
-                <div class="error-message" id="checkinError"></div>
-              </div>
-              <div class="form-group">
-                <label for="checkout">Check-out Date *</label>
-                <input type="date" id="checkout" name="checkout" required>
-                <div class="error-message" id="checkoutError"></div>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="guests">Number of Guests *</label>
-                <select id="guests" name="guests" required>
-                  <option value="">Select guests</option>
-                  <option value="1">1 Guest</option>
-                  <option value="2">2 Guests</option>
-                  <option value="3">3 Guests</option>
-                  <option value="4">4 Guests</option>
-                  <option value="5">5+ Guests</option>
-                </select>
-                <div class="error-message" id="guestsError"></div>
-              </div>
-              <div class="form-group">
-                <label for="rooms">Number of Rooms</label>
-                <select id="rooms" name="rooms">
-                  <option value="1">1 Room</option>
-                  <option value="2">2 Rooms</option>
-                  <option value="3">3 Rooms</option>
-                  <option value="4">4+ Rooms</option>
-                </select>
-              </div>
+          <div class="room-option" onclick="selectRoom('twin', 2500)">
+            <input type="radio" name="roomType" value="twin" id="twin">
+            <div class="room-header">
+              <div class="room-name">Deluxe Twin Bed Room</div>
+              <div class="room-price">₹2,500/night</div>
             </div>
           </div>
 
-          <!-- Room Selection -->
-          <div class="form-section">
-            <h3>Select Your Room</h3>
-
-            <div class="room-options">
-              <div class="room-option" onclick="selectRoom('deluxe', 2500)">
-                <input type="radio" name="roomType" value="deluxe" id="deluxe">
-                <div class="room-header">
-                  <div class="room-name">Deluxe Double Room</div>
-                  <div class="room-price">₹2,500/night</div>
-                </div>
-                <!-- <div class="room-description">45 sqm • King bed • City view • Marble bathroom • Premium amenities</div> -->
-              </div>
-
-              <div class="room-option" onclick="selectRoom('executive', 2500)">
-                <input type="radio" name="roomType" value="executive" id="executive">
-                <div class="room-header">
-                  <div class="room-name">Deluxe Twin Bed Room </div>
-                  <div class="room-price">₹2,500/night</div>
-                </div>
-                <!-- <div class="room-description">65 sqm • Executive lounge access • Personal butler • Business facilities
-                </div> -->
-              </div>
-
-              <div class="room-option" onclick="selectRoom('presidential', 3000)">
-                <input type="radio" name="roomType" value="presidential" id="presidential">
-                <div class="room-header">
-                  <div class="room-name">Superior Room</div>
-                  <div class="room-price">₹3,000/night</div>
-                </div>
-                <!-- <div class="room-description">120 sqm • Private terrace • Personal chef • Helicopter transfers</div> -->
-              </div>
-            </div>
-            <div class="error-message" id="roomError"></div>
-          </div>
-
-          <!-- Special Requests -->
-          <div class="form-section">
-            <h3>Special Requests</h3>
-
-            <div class="form-group">
-              <label for="requests">Additional Information</label>
-              <textarea id="requests" name="requests"
-                placeholder="Please let us know about any special occasions, dietary requirements, or preferences..."></textarea>
+          <div class="room-option" onclick="selectRoom('superior', 3500)">
+            <input type="radio" name="roomType" value="superior" id="superior">
+            <div class="room-header">
+              <div class="room-name">Superior Room</div>
+              <div class="room-price">₹3,500/night</div>
             </div>
           </div>
+        </div>
+        <div class="error-message" id="roomError"></div>
+      </div>
 
-          <!-- Submit Button -->
-          <button type="submit" class="submit-btn">Complete Booking</button>
-        </form>
+      <!-- 2. Stay Details (SECOND) -->
+      <!-- Stay Details Section -->
+<div class="form-section">
+  <h3>2. Stay Details</h3>
 
-        <!-- Booking Summary -->
-        <div class="booking-summary" data-aos="fade-left">
-          <div class="summary-header">
-            <h3 class="summary-title">Booking Summary</h3>
-            <div class="summary-dates" id="summaryDates">Select dates to see pricing</div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="checkin">Check-in Date *</label>
+      <input type="date" id="checkin" name="checkin" required>
+      <div class="error-message" id="checkinError"></div>
+    </div>
+    <div class="form-group">
+      <label for="checkout">Check-out Date *</label>
+      <input type="date" id="checkout" name="checkout" required>
+      <div class="error-message" id="checkoutError"></div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="guests">Number of Guests *</label>
+      <select id="guests" name="guests" required>
+        <option value="">Select guests</option>
+        <option value="1">1 Guest (₹200 discount per night)</option>
+        <option value="2">2 Guests (Standard rate)</option>
+        <option value="3">3 Guests (+₹700 per night)</option>
+        <option value="4">4 Guests (+₹1,400 per night)</option>
+        <option value="5">5 Guests (+₹2,100 per night)</option>
+        <option value="6">6 Guests (+₹2,800 per night)</option>
+      </select>
+      <div class="error-message" id="guestsError"></div>
+    </div>
+    <div class="form-group">
+      <label for="rooms">Number of Rooms</label>
+      <select id="rooms" name="rooms">
+        <option value="1">1 Room</option>
+        <option value="2">2 Rooms</option>
+        <option value="3">3 Rooms</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+      <!-- 3. Guest Information (THIRD) -->
+      <div class="form-section">
+        <h3>3. Guest Information</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required>
+            <div class="error-message" id="firstNameError"></div>
           </div>
-
-          <div class="summary-details" id="summaryDetails">
-            <div class="summary-item">
-              <span class="summary-label">Room Type</span>
-              <span class="summary-price" id="roomTypeSummary">Not selected</span>
-            </div>
-
-            <div class="summary-item">
-              <span class="summary-label">Number of Nights</span>
-              <span class="summary-price" id="nightsSummary">0</span>
-            </div>
-
-            <div class="summary-item">
-              <span class="summary-label">Room Rate</span>
-              <span class="summary-price" id="roomRateSummary">₹0</span>
-            </div>
-
-            <div class="summary-item total">
-              <span class="summary-label">Total Amount</span>
-              <span class="summary-price" id="totalSummary">₹0</span>
-            </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required>
+            <div class="error-message" id="lastNameError"></div>
           </div>
+        </div>
 
-          <div class="booking-benefits">
-            <div class="benefits-title">Your Booking Includes</div>
-            <div class="benefit-item">Complimentary WiFi throughout the hotel</div>
-            <div class="benefit-item">24/7 room service and concierge</div>
-            <div class="benefit-item">Access to fitness center and pool</div>
-            <div class="benefit-item">Daily housekeeping service</div>
-            <div class="benefit-item">Complimentary newspaper and magazines</div>
-            <div class="benefit-item">Free cancellation up to 24 hours</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+            <div class="error-message" id="emailError"></div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+            <div class="error-message" id="phoneError"></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Success Modal -->
-  <div class="success-modal" id="successModal">
-    <div class="success-modal-content">
-      <button class="modal-close" onclick="closeSuccessModal()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
+      <!-- Hidden fields for pricing details -->
+      <input type="hidden" name="totalAmount" id="totalAmountHidden">
+      <input type="hidden" name="baseAmount" id="baseAmountHidden">
+      <input type="hidden" name="gstAmount" id="gstAmountHidden">
+      <input type="hidden" name="nights" id="nightsHidden">
 
-      <div class="success-icon">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-        </svg>
+      <!-- 4. Special Requests (LAST) -->
+      <div class="form-section">
+        <h3>4. Special Requests (Optional)</h3>
+
+        <div class="form-group">
+          <label for="requests">Additional Information</label>
+          <textarea id="requests" name="requests"
+            placeholder="Please let us know about any special occasions, dietary requirements, or preferences..."></textarea>
+        </div>
       </div>
 
-      <h2 class="success-title">Booking Confirmed!</h2>
-      <p class="success-message">Thank you for choosing Goldleaf Hotel. Your reservation has been successfully submitted
-        and you will receive a confirmation email shortly.</p>
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn" id="submitBtn">Complete Booking</button>
+    </form>
 
-      <div class="booking-reference">
-        <div class="reference-title">Booking Reference Number</div>
-        <div class="reference-number" id="referenceNumber">GH-2025-001234</div>
+    <!-- Booking Summary -->
+    <div class="booking-summary" data-aos="fade-left">
+      <h2 class="summary-title playfair">Booking Summary</h2>
+
+      <div class="summary-item">
+        <span class="summary-label">Check-in / Check-out</span>
+        <span class="summary-price" id="summaryDates">Select dates</span>
       </div>
 
-      <div class="success-actions">
-        <button class="btn-primary" onclick="goToHome()">Return Home</button>
-        <button class="btn-secondary" onclick="closeSuccessModal()">Close</button>
+      <div class="summary-item">
+        <span class="summary-label">Room Type</span>
+        <span class="summary-price" id="roomTypeSummary">Not selected</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Number of Guests</span>
+        <span class="summary-price" id="guestsSummary">Not selected</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Number of Nights</span>
+        <span class="summary-price" id="nightsSummary">0</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Base Amount</span>
+        <span class="summary-price" id="baseAmountSummary">₹0</span>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">GST (18%)</span>
+        <span class="summary-price" id="gstSummary">₹0</span>
+      </div>
+
+      <div class="summary-item total">
+        <span class="summary-label">Total Amount</span>
+        <span class="summary-price" id="totalSummary">₹0</span>
       </div>
     </div>
   </div>
 
+  <!-- Enhanced Footer - Full Width -->
   <footer class="footer">
     <div class="footer-content">
       <!-- Logo and Hotel Information Section -->
@@ -1482,27 +978,28 @@
       <!-- Contact Information Section -->
       <div class="footer-section">
         <h4>Contact Information</h4>
-        <p>Chowk, near Supriya Garden,<br>Dharapur, Guwahati, Assam 781017</p>
+        <p>Hotel Royal International<br> 
+Near Supriya Garden <br>
+Dharapur Chowk<br>
+Guwahati 781017</p>
         <a href="tel:+919922002425">+91 99220 02425</a>
         <a href="tel:+919212683498">+91 92126 83498</a>
         <a href="mailto:royalinternationalguwahati@gmail.com">royalinternationalguwahati@gmail.com</a>
       </div>
 
-
       <!-- Navigation Section -->
       <div class="footer-section">
         <h4>Navigation</h4>
-        <a href="home.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="room.html">Rooms</a>
-        <a href="outlet.html">Outlet</a>
         <a href="contact.html">Contact Us</a>
       </div>
 
       <!-- Stay Connected Section -->
-      <div class="footer-section">
+      <div class="footer-section" style="display: flex;flex-direction: column; align-items: center;">
         <h4>Stay Connected</h4>
-        <p>Follow us for exclusive offers, banquet updates, and luxury travel inspiration</p>
+        <p>Follow us for exclusive offers, <br> banquet updates, and luxury travel inspiration</p>
         <div class="social-links">
           <a href="#" aria-label="Instagram">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
@@ -1536,6 +1033,23 @@
     </div>
   </footer>
 
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div style="color: var(--success); font-size: 3rem; margin-bottom: 1rem;">✓</div>
+      <h3 class="playfair">Booking Submitted Successfully!</h3>
+      <p>Thank you for choosing Hotel Royal International. Your booking request has been received.</p>
+      <div class="reference-number">
+        Booking Reference: <span id="referenceNumber">HRI-2025-123456</span>
+      </div>
+      <p>We will contact you within 24 hours to confirm your reservation.</p>
+      <div class="modal-buttons">
+        <button class="btn-primary" onclick="goToHome()">Go to Home</button>
+        <button class="btn-secondary" onclick="closeSuccessModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Initialize AOS
     AOS.init({
@@ -1545,63 +1059,18 @@
       offset: 100
     });
 
-    // Mobile Menu Toggle
-    function toggleMobileMenu() {
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileMenu.classList.toggle('active');
-    }
-
-    // Modal functionality
-    function openModal() {
-      document.getElementById('bookingModal').classList.add('show');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('bookingModal').classList.remove('show');
-      document.body.style.overflow = 'auto';
-    }
-
-    // Close modal on outside click
-    document.getElementById('bookingModal').addEventListener('click', function (e) {
-      if (e.target === this) {
-        closeModal();
-      }
-    });
-
-    // Enhanced navbar scroll effect
-    window.addEventListener('scroll', function () {
-      const nav = document.querySelector('.nav');
-      if (window.scrollY > 50) {
-        nav.style.background = 'rgba(255, 255, 255, 0.98)';
-        nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-      } else {
-        nav.style.background = 'rgba(255, 255, 255, 0.95)';
-        nav.style.boxShadow = 'none';
-      }
-    });
-
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', function (e) {
-      const mobileMenu = document.getElementById('mobileMenu');
-      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-
-      if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-        mobileMenu.classList.remove('active');
-      }
-    });
-
-    // Booking functionality
+    // Booking functionality variables
     let selectedRoom = null;
     let selectedRoomPrice = 0;
     let totalNights = 0;
+    let numberOfGuests = 0;
 
     // Set minimum date to today
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('checkin').min = today;
     document.getElementById('checkout').min = today;
 
-    // Room selection
+    // Room selection function
     function selectRoom(roomType, price) {
       // Remove previous selection
       document.querySelectorAll('.room-option').forEach(option => {
@@ -1645,6 +1114,12 @@
       updateSummary();
     });
 
+    // Guest count change handler
+    document.getElementById('guests').addEventListener('change', function () {
+      numberOfGuests = parseInt(this.value) || 0;
+      updateSummary();
+    });
+
     // Calculate nights
     function calculateNights() {
       const checkin = document.getElementById('checkin').value;
@@ -1662,6 +1137,26 @@
       } else {
         totalNights = 0;
       }
+    }
+
+    // Calculate pricing based on guest count
+    function calculateRoomPrice() {
+      if (!selectedRoomPrice || numberOfGuests === 0) return 0;
+
+      let basePrice = selectedRoomPrice;
+      
+      // Pricing logic
+      if (numberOfGuests === 1) {
+        // Single guest: decrease by 200
+        basePrice = selectedRoomPrice - 200;
+      } else if (numberOfGuests > 2) {
+        // This shouldn't happen as we limit to max 2, but keeping for safety
+        const additionalGuests = numberOfGuests - 2;
+        basePrice = selectedRoomPrice + (additionalGuests * 700);
+      }
+      // For exactly 2 guests, price remains the same
+
+      return basePrice;
     }
 
     // Update booking summary
@@ -1682,65 +1177,44 @@
           year: 'numeric'
         });
         document.getElementById('summaryDates').textContent = `${checkinFormatted} - ${checkoutFormatted}`;
+      } else {
+        document.getElementById('summaryDates').textContent = 'Select dates';
       }
 
       // Update room type
       const roomNames = {
         deluxe: 'Deluxe Double Room',
-        executive: 'Deluxe Twin Bed Room',
-        presidential: 'Superior Room'
+        twin: 'Deluxe Twin Bed Room',
+        superior: 'Superior Room'
       };
       document.getElementById('roomTypeSummary').textContent = selectedRoom ? roomNames[selectedRoom] : 'Not selected';
+
+      // Update guests
+      document.getElementById('guestsSummary').textContent = numberOfGuests > 0 ? `${numberOfGuests} Guest${numberOfGuests > 1 ? 's' : ''}` : 'Not selected';
 
       // Update nights
       document.getElementById('nightsSummary').textContent = totalNights;
 
-      // Calculate room rate
-      const roomTotal = selectedRoomPrice * totalNights;
-      document.getElementById('roomRateSummary').textContent = `₹${roomTotal.toLocaleString()}`;
+      // Calculate pricing
+      const roomPricePerNight = calculateRoomPrice();
+      const baseAmount = roomPricePerNight * totalNights;
+      
+      // Calculate GST (18%)
+      const gstRate = 0.18;
+      const gstAmount = baseAmount * gstRate;
+      const totalAmount = baseAmount + gstAmount;
 
-      // Calculate total (same as room rate since no addons)
-      document.getElementById('totalSummary').textContent = `₹${roomTotal.toLocaleString()}`;
+      // Update display
+      document.getElementById('baseAmountSummary').textContent = `₹${Math.round(baseAmount).toLocaleString()}`;
+      document.getElementById('gstSummary').textContent = `₹${Math.round(gstAmount).toLocaleString()}`;
+      document.getElementById('totalSummary').textContent = `₹${Math.round(totalAmount).toLocaleString()}`;
+
+      // Update hidden form fields
+      document.getElementById('totalAmountHidden').value = Math.round(totalAmount);
+      document.getElementById('baseAmountHidden').value = Math.round(baseAmount);
+      document.getElementById('gstAmountHidden').value = Math.round(gstAmount);
+      document.getElementById('nightsHidden').value = totalNights;
     }
-
-    // Generate booking reference number
-    function generateBookingReference() {
-      const timestamp = Date.now();
-      const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-      return `GH-2025-${timestamp.toString().slice(-6)}${random}`;
-    }
-
-    // Success Modal Functions
-    function showSuccessModal() {
-      const modal = document.getElementById('successModal');
-      const referenceNumber = generateBookingReference();
-      document.getElementById('referenceNumber').textContent = referenceNumber;
-
-      modal.classList.add('show');
-      document.body.style.overflow = 'hidden';
-
-      // Play success animation
-      setTimeout(() => {
-        modal.querySelector('.success-modal-content').style.transform = 'scale(1)';
-      }, 100);
-    }
-
-    function closeSuccessModal() {
-      const modal = document.getElementById('successModal');
-      modal.classList.remove('show');
-      document.body.style.overflow = 'auto';
-    }
-
-    function goToHome() {
-      window.location.href = 'index.html';
-    }
-
-    // Close modal when clicking outside
-    document.getElementById('successModal').addEventListener('click', function (e) {
-      if (e.target === this) {
-        closeSuccessModal();
-      }
-    });
 
     // Form validation
     function validateForm() {
@@ -1750,7 +1224,7 @@
       document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
       document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
 
-      // Required fields
+      // Required fields validation
       const requiredFields = [
         { id: 'firstName', message: 'First name is required' },
         { id: 'lastName', message: 'Last name is required' },
@@ -1778,7 +1252,15 @@
         isValid = false;
       }
 
-      // Room selection
+      // Phone validation
+      const phone = document.getElementById('phone').value;
+      if (phone && !/^[0-9]{10}$/.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+        document.getElementById('phone').classList.add('error');
+        document.getElementById('phoneError').textContent = 'Please enter a valid 10-digit phone number';
+        isValid = false;
+      }
+
+      // Room selection validation
       if (!selectedRoom) {
         document.getElementById('roomError').textContent = 'Please select a room type';
         isValid = false;
@@ -1793,30 +1275,143 @@
         isValid = false;
       }
 
+      // Guest count validation (max 2)
+      const guests = parseInt(document.getElementById('guests').value);
+      if (guests > 2) {
+        document.getElementById('guests').classList.add('error');
+        document.getElementById('guestsError').textContent = 'Maximum 2 guests allowed per room';
+        isValid = false;
+      }
+
       return isValid;
     }
 
-    // Form submission
+    // Generate booking reference
+    function generateBookingReference() {
+      const timestamp = Date.now();
+      const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+      return `HRI-${new Date().getFullYear()}-${timestamp.toString().slice(-6)}${random}`;
+    }
+
+    // Success modal functions
+    function showSuccessModal(referenceNumber) {
+      const modal = document.getElementById('successModal');
+      document.getElementById('referenceNumber').textContent = referenceNumber;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    function goToHome() {
+      window.location.href = 'index.html';
+    }
+
+    // Form submission with Web3Forms
     document.getElementById('bookingForm').addEventListener('submit', function (e) {
       e.preventDefault();
 
-      if (validateForm()) {
-        // Show success modal instead of alert
-        showSuccessModal();
+      if (!validateForm()) {
+        return;
+      }
 
-        // Optional: Reset form after successful submission
-        // setTimeout(() => {
-        //   this.reset();
-        //   selectedRoom = null;
-        //   selectedRoomPrice = 0;
-        //   totalNights = 0;
-        //   updateSummary();
-        // }, 2000);
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Processing...';
+      submitBtn.disabled = true;
+
+      const formData = new FormData(this);
+      
+      // Generate booking reference
+      const bookingRef = generateBookingReference();
+      
+      // Add booking reference to form data
+      formData.append('bookingReference', bookingRef);
+
+      // Convert FormData to JSON
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
+      })
+      .then(async (response) => {
+        let json = await response.json();
+        if (response.status == 200) {
+          showSuccessModal(bookingRef);
+          // Reset form after successful submission
+          setTimeout(() => {
+            this.reset();
+            selectedRoom = null;
+            selectedRoomPrice = 0;
+            totalNights = 0;
+            numberOfGuests = 0;
+            document.querySelectorAll('.room-option').forEach(option => {
+              option.classList.remove('selected');
+            });
+            updateSummary();
+          }, 1000);
+        } else {
+          console.log(response);
+          alert('Something went wrong! Please try again.');
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        alert('Something went wrong! Please try again.');
+      })
+      .finally(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      });
+    });
+
+    // Navigation functions
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+    }
+
+    // Enhanced navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(255, 255, 255, 0.98)';
+        nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.95)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (e) {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+      if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        mobileMenu.classList.remove('active');
       }
     });
 
     // Initialize summary
     updateSummary();
+
+    // Close success modal on outside click
+    document.getElementById('successModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeSuccessModal();
+      }
+    });
 
     // Keyboard navigation for modal
     document.addEventListener('keydown', function (e) {

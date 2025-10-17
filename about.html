@@ -883,6 +883,129 @@
   font-size: 0.9rem;
 }
 
+
+/* Location Grid Styles */
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+}
+
+.location-card {
+  background: white;
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 15px 15px 0 0;
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.location-card:hover::before {
+  transform: scaleX(1);
+}
+
+.location-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.location-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.location-card:hover .location-icon {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.location-icon svg {
+  color: var(--text-dark);
+  stroke-width: 2.5;
+}
+
+.location-card h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.location-card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  
+  .location-card {
+    padding: 1.5rem;
+  }
+  
+  .location-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 1rem;
+  }
+  
+  .location-card h4 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-card {
+    padding: 1.25rem;
+  }
+  
+  .location-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .location-card h4 {
+    font-size: 1rem;
+  }
+  
+  .location-card p {
+    font-size: 0.9rem;
+  }
+}
+
   </style>
 </head>
 
@@ -898,7 +1021,6 @@
       <a href="index.html">Home</a>
       <a href="about.html" style="color: var(--gold-dark);">About</a>
       <a href="room.html">Rooms</a>
-      <a href="outlet.html">Outlet</a>
       <a href="contact.html">Contact</a>
       <button class="btn-primary" onclick="window.location.href='book_room.html'" style="margin-top: 1rem; width: 100%;">Book Stay</button>
     </div>
@@ -912,7 +1034,6 @@
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="room.html">Rooms</a>
-    <a href="outlet.html">Outlet</a>
     <a href="contact.html">Contact</a>
     <button class="btn-primary" onclick="window.location.href='book_room.html'" style="margin-top: 1rem; width: 100%;">Book Stay</button>  </div>
 </nav>
@@ -931,20 +1052,54 @@
   <div class="section-container">
     <div class="story-content" data-aos="fade-up">
       <div class="story-text">
-        <h3 class="playfair">Our Story</h3>
-        <p>At <strong>Hotel Royal International</strong>, every stay is more than just a visit — it’s an experience shaped by warmth, comfort, and genuine care. We believe hospitality is not only about providing a room but about creating moments that guests remember long after they leave.</p>
+        <h3 class="playfair">Perfectly Positioned for Every Journey</h3>
         
-        <p>Our team takes pride in offering a homely atmosphere where guests feel relaxed and valued. Every detail, from the cozy interiors to the personalized service, reflects our commitment to making your stay comfortable and enjoyable.</p>
+        <p>At <strong>Hotel Royal International</strong>, location is everything. Strategically positioned just minutes away from <strong>Lokpriya Gopinath Bordoloi International Airport</strong>, the sacred <strong>Kamakhya Temple</strong>, and <strong>Kamakhya Railway Station</strong>, we are your gateway to seamless travel and spiritual exploration.</p>
         
-        <p>Over the years, we’ve built a place where travelers return not only for the luxury and convenience but for the feeling of being truly cared for. At Hotel Royal International, you arrive as a guest and leave as a part of our family.</p>
+        <p>Our prime location makes us the ideal choice for <strong>business travelers</strong> catching early flights, <strong>families</strong> visiting the revered Kamakhya Temple, and <strong>corporate guests</strong> seeking comfortable accommodation with easy connectivity to major transport hubs.</p>
+        
+        <div class="location-grid">
+          <div class="location-card">
+            <div class="location-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+            </div>
+            <h4>5 Minutes to Airport</h4>
+            <p>Quick transfers for international and domestic travelers</p>
+          </div>
+          
+          <div class="location-card">
+            <div class="location-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h4>Close to Kamakhya Temple</h4>
+            <p>Perfect for pilgrims and spiritual tourists</p>
+          </div>
+          
+          <div class="location-card">
+            <div class="location-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h4>Near Railway Station</h4>
+            <p>Convenient for train passengers and local connectivity</p>
+          </div>
+        </div>
+        
+        <p>Whether you're a <strong>frequent business traveler</strong> needing reliable accommodation, a <strong>family on pilgrimage</strong>, or <strong>corporate teams</strong> requiring meeting facilities, Hotel Royal International offers the perfect blend of comfort, convenience, and warm hospitality.</p>
       </div>
       
       <div class="story-image">
-        <img src="/assets/img/hoteloutdooe.jpg" alt="Hotel Royal International" loading="lazy">
+        <img src="/assets/img/hoteloutdooe.jpg" alt="Hotel Royal International - Strategically Located" loading="lazy">
       </div>
     </div>
   </div>
 </section>
+
 
 
 
@@ -1041,7 +1196,7 @@
           </div>
         </div>
         <div class="faq-answer">
-          <p>Check-in starts at 2:00 PM and check-out is by 12:00 PM. Early check-in or late check-out may be available upon request.</p>
+          <p>Check-in starts at 12:00 NOON and check-out is by 11:00 AM. Early check-in or late check-out may be available upon request.</p>
         </div>
       </div>
 
@@ -1076,7 +1231,7 @@
       </div>
 
       <!-- FAQ 4 -->
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+      <!-- <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
         <div class="faq-question" onclick="toggleFAQ(this)">
           <h4>Do you offer airport pickup or drop services?</h4>
           <div class="faq-icon">
@@ -1088,7 +1243,7 @@
         <div class="faq-answer">
           <p>Yes, we provide airport transfers at an additional cost. Please inform us in advance to arrange your pickup or drop.</p>
         </div>
-      </div>
+      </div> -->
 
       <!-- FAQ 5 -->
       <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
@@ -1118,6 +1273,7 @@
     </div>
   </section>
 
+  <!-- Enhanced Footer - Full Width -->
   <footer class="footer">
     <div class="footer-content">
       <!-- Logo and Hotel Information Section -->
@@ -1132,7 +1288,10 @@
       <!-- Contact Information Section -->
       <div class="footer-section">
         <h4>Contact Information</h4>
-        <p>Chowk, near Supriya Garden,<br>Dharapur, Guwahati, Assam 781017</p>
+        <p>Hotel Royal International<br> 
+Near Supriya Garden <br>
+Dharapur Chowk
+Guwahati 781017</p>
         <a href="tel:+919922002425">+91 99220 02425</a>
         <a href="tel:+919212683498">+91 92126 83498</a>
         <a href="mailto:royalinternationalguwahati@gmail.com">royalinternationalguwahati@gmail.com</a>
@@ -1145,14 +1304,13 @@
         <a href="home.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="room.html">Rooms</a>
-        <a href="outlet.html">Outlet</a>
         <a href="contact.html">Contact Us</a>
       </div>
 
       <!-- Stay Connected Section -->
-      <div class="footer-section">
+      <div class="footer-section" style="display: flex;flex-direction: column; align-items: center;">
         <h4>Stay Connected</h4>
-        <p>Follow us for exclusive offers, banquet updates, and luxury travel inspiration</p>
+        <p>Follow us for exclusive offers, <br> banquet updates, and luxury travel inspiration</p>
         <div class="social-links">
           <a href="#" aria-label="Instagram">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
@@ -1185,6 +1343,7 @@
       </div>
     </div>
   </footer>
+
 
   <script>
   // Initialize AOS
